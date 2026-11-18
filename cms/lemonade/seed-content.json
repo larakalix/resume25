@@ -50,6 +50,44 @@
       }
     },
     {
+      "seed_key": "project:lemonade-cms",
+      "content_type": "project",
+      "fields": {
+        "content_id": "lemonade-cms",
+        "name": "Lemonade CMS",
+        "description": "A headless CMS for modeling, publishing, and delivering structured content to websites and apps.",
+        "image_path": "/img/lemonade-cms.webp",
+        "url": "https://lemonadecms.com/",
+        "tags": [
+          "Elixir",
+          "Phoenix",
+          "LiveView",
+          "PostgreSQL",
+          "Headless CMS"
+        ],
+        "sort_order": 1
+      }
+    },
+    {
+      "seed_key": "project:isobar-studio",
+      "content_type": "project",
+      "fields": {
+        "content_id": "isobar-studio",
+        "name": "Isobar Studio",
+        "description": "Create and sculpt contour artwork, then export still SVGs or seamless video loops.",
+        "image_path": "/img/isobar-studio.webp",
+        "url": "https://isobar-studio.vercel.app/",
+        "tags": [
+          "Astro",
+          "TypeScript",
+          "Tailwind CSS",
+          "D3",
+          "Creative Tools"
+        ],
+        "sort_order": 2
+      }
+    },
+    {
       "seed_key": "project:cm9xsg6r6000208ky665y9124",
       "content_type": "project",
       "fields": {
@@ -66,7 +104,7 @@
           "Drag and Drop",
           "Website Builder"
         ],
-        "sort_order": 1
+        "sort_order": 3
       }
     },
     {
@@ -85,7 +123,7 @@
           "Tailwind CSS",
           "Storybook"
         ],
-        "sort_order": 2
+        "sort_order": 4
       }
     },
     {
@@ -105,7 +143,7 @@
           "Teachers",
           "Students"
         ],
-        "sort_order": 3
+        "sort_order": 5
       }
     },
     {
@@ -125,7 +163,7 @@
           "E-commerce",
           "Gaming"
         ],
-        "sort_order": 4
+        "sort_order": 6
       }
     },
     {
@@ -145,7 +183,7 @@
           "Drag and Drop",
           "Task Management"
         ],
-        "sort_order": 5
+        "sort_order": 7
       }
     },
     {
@@ -165,7 +203,7 @@
           "Job Search",
           "InfoJobs"
         ],
-        "sort_order": 6
+        "sort_order": 8
       }
     },
     {
@@ -186,7 +224,7 @@
           "DatoCMS",
           "Content Management"
         ],
-        "sort_order": 7
+        "sort_order": 9
       }
     },
     {
@@ -204,7 +242,7 @@
           "Tailwind CSS",
           "Twitter Clone"
         ],
-        "sort_order": 8
+        "sort_order": 10
       }
     },
     {
@@ -1400,6 +1438,12 @@
         "projects": [
           {
             "$ref": "project:cm9xsg6r6000208ky665y9123"
+          },
+          {
+            "$ref": "project:lemonade-cms"
+          },
+          {
+            "$ref": "project:isobar-studio"
           },
           {
             "$ref": "project:cm9xsg6r6000208ky665y9124"

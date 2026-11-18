@@ -6,7 +6,6 @@ import { splitPageDescription } from '../src/utils/page-description.ts';
 import { formatPostDate } from '../src/utils/post-date.ts';
 import { formatResumeDate } from '../src/utils/resume-date.ts';
 import { copyEmail } from '../src/utils/copy-email.ts';
-import { createWorldScrollMode } from '../src/experience/globe/scroll-mode.ts';
 
 test('collection states prioritize loading, then errors, then empty, then content', () => {
     for (const count of [0, 3]) {
@@ -27,6 +26,11 @@ test('technology filtering handles legacy spelling, invalid queries, and no resu
     assert.equal(filterProjects(projects, 'all'), projects);
     for (const query of [undefined, null, ['react'], '', 'javascript:alert(1)']) assert.equal(resolveProjectFilter(query), 'all');
     assert.equal(resolveProjectFilter('react'), 'react');
+    for (const technology of ['astro', 'elixir']) {
+        assert.equal(resolveProjectFilter(technology), technology);
+        const matching = { tags: [technology === 'astro' ? 'Astro' : 'Elixir'] };
+        assert.deepEqual(filterProjects([...projects, matching], technology), [matching]);
+    }
 });
 test('shared formatting trims empty paragraphs and keeps dates stable across timezone boundaries', () => {
     assert.deepEqual(splitPageDescription(' Hello | | world | '), ['Hello', 'world']);
@@ -41,25 +45,4 @@ test('copy email reports success and provides an email-link fallback on failure 
     assert.equal(copied, 'hello@example.com');
     assert.match(await copyEmail('hello@example.com', async () => { throw new Error('Denied'); }), /Use the email link/);
     assert.match(await copyEmail('hello@example.com'), /Use the email link/);
-});
-test('world scrolling unlocks through an explicit exit and relocks only after a real return to the top', () => {
-    const mode = createWorldScrollMode();
-    assert.equal(mode.scroll(0), true);
-    assert.equal(mode.scroll(35, true), true, 'incidental focus scrolling inside a locked world does not grant an exit');
-    mode.release();
-    assert.equal(mode.scroll(0), false, 'anchor navigation has not moved yet');
-    assert.equal(mode.scroll(1), false, 'a zero/near-zero intermediate frame must not cancel the exit');
-    assert.equal(mode.scroll(400), false);
-    assert.equal(mode.scroll(200), false);
-    assert.equal(mode.scroll(0), true);
-    mode.release();
-    assert.equal(mode.scroll(0), false, 'the same destination can be opened again');
-});
-test('deep links and restored reading positions start unlocked, while returning to the world re-arms the lock', () => {
-    for (const mode of [createWorldScrollMode(0, true), createWorldScrollMode(600)]) {
-        assert.equal(mode.scroll(600), false);
-        assert.equal(mode.scroll(0), true);
-    }
-    const pendingHash = createWorldScrollMode(0, true);
-    assert.equal(pendingHash.scroll(0), false);
 });

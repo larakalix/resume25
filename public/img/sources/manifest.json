@@ -1,0 +1,99 @@
+{
+  "capturedOn": "2026-11-18",
+  "sources": [
+    {
+      "project": "booqself",
+      "url": "https://www.booqself.com/",
+      "file": "booqself.jpg",
+      "note": "Fresh public homepage capture.",
+      "width": 1440,
+      "height": 900,
+      "sha256": "6b6a21f4d6482b1087fc317394a6396265290ae0558d73e3da15c2ae78c9b540"
+    },
+    {
+      "project": "lemonade-cms",
+      "url": "https://lemonadecms.com/images/studio-lemon-editor.webp",
+      "file": "lemonade-cms.webp",
+      "note": "Full-resolution official Studio editor screenshot; actual UI with demonstration content.",
+      "width": 1440,
+      "height": 1080,
+      "sha256": "7047ececab5efc5a6d28dfc9fcd5485f15e6ce9500642f7a32cbd850b1756535"
+    },
+    {
+      "project": "isobar-studio",
+      "url": "https://isobar-studio.vercel.app/",
+      "file": "isobar-studio.jpg",
+      "note": "Fresh browser capture of the default static contour editor.",
+      "width": 1440,
+      "height": 900,
+      "sha256": "4a1f4bd728720202167959372cf4ed1f2c2dfaf6eee514f81cec567ea28fa593"
+    },
+    {
+      "project": "dnd-tool",
+      "url": "https://bq-dnd-tool.vercel.app/",
+      "file": "dnd-tool.jpg",
+      "note": "Fresh browser capture of the populated builder canvas.",
+      "width": 1440,
+      "height": 900,
+      "sha256": "cb647887f0db6fd0cb9c978278eadb5e11d65853b8015877e80bcd7d1918f3ca"
+    },
+    {
+      "project": "nuxt-ui-kit",
+      "url": "https://ct-starter-storybook.vercel.app/?path=/docs/organisms-form-wizard--docs",
+      "file": "nuxt-ui-kit.jpg",
+      "note": "Fresh browser capture of Form Wizard documentation and component preview.",
+      "width": 1440,
+      "height": 900,
+      "sha256": "c99f05a08041ad168a9b473506c0cb52fd013a5fcff98ed243f6ca28c06a41fc"
+    },
+    {
+      "project": "lummiq",
+      "url": "https://www.lummiq.com/",
+      "file": "lummiq.jpg",
+      "note": "Fresh public homepage capture.",
+      "width": 1440,
+      "height": 900,
+      "sha256": "90aa60c2fd5a350d62a421a30cb924cf0d0b178ef4bd98a52b97e9ebf6f17d5c"
+    },
+    {
+      "project": "gamer-shop",
+      "url": "https://ad-frontend-test-sooty.vercel.app/",
+      "file": "gamer-shop.jpg",
+      "note": "Fresh shop capture after product covers loaded.",
+      "width": 1440,
+      "height": 900,
+      "sha256": "1601f3dd504a273d8f0e25ebc679882edee69fbbdd5b12af51de10078dcb4a93"
+    },
+    {
+      "project": "tasks-app",
+      "url": "https://task-dnd-app.vercel.app/",
+      "file": "tasks-app.jpg",
+      "note": "Fresh browser capture of the example task board.",
+      "width": 1440,
+      "height": 900,
+      "sha256": "2acd850069ed78f18f8e671e2e289f3732bf42d385707f18d70595113e29a678"
+    }
+  ],
+  "retained": [
+    {
+      "project": "infojobs",
+      "file": "../infojobs.gif",
+      "reason": "Repository-declared demo no longer deployed; no higher-resolution UI source in repository."
+    },
+    {
+      "project": "blog",
+      "file": "../blog.gif",
+      "reason": "Repository-declared demo no longer deployed; no higher-resolution UI source in repository."
+    },
+    {
+      "project": "mweeter",
+      "file": "../mweeter.png",
+      "reason": "Full-resolution 1431x939 image matches the official repository README screenshot by SHA-256."
+    }
+  ],
+  "processing": "Contain complete source on a neutral 16:10 canvas; reduce only, encode 320/640/960 variants and canonical WebP below 100 KB. Original sources remain unchanged.",
+  "browserCaptureViewport": {
+    "width": 1440,
+    "height": 900
+  }
+}

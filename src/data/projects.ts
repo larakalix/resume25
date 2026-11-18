@@ -20,6 +20,22 @@ export const projects: Project[] = [
             url: "https://www.booqself.com/",
         },
         {
+            id: "lemonade-cms",
+            name: "Lemonade CMS",
+            description: "A headless CMS for modeling, publishing, and delivering structured content to websites and apps.",
+            image: "/img/lemonade-cms.webp",
+            tags: ["Elixir", "Phoenix", "LiveView", "PostgreSQL", "Headless CMS"],
+            url: "https://lemonadecms.com/",
+        },
+        {
+            id: "isobar-studio",
+            name: "Isobar Studio",
+            description: "Create and sculpt contour artwork, then export still SVGs or seamless video loops.",
+            image: "/img/isobar-studio.webp",
+            tags: ["Astro", "TypeScript", "Tailwind CSS", "D3", "Creative Tools"],
+            url: "https://isobar-studio.vercel.app/",
+        },
+        {
             id: "cm9xsg6r6000208ky665y9124",
             name: "Drag and drop website builder",
             description:

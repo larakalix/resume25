@@ -5,7 +5,7 @@
   "seed_content": "seed-content.json",
   "root_seed_key": "site_settings:main",
   "model_count": 7,
-  "entry_count": 26,
+  "entry_count": 28,
   "entry_order": [
     "profile",
     "project",
@@ -28,7 +28,7 @@
       "singleton": false,
       "definition": "content-types/project.json",
       "content": "content/project.json",
-      "entry_count": 9
+      "entry_count": 11
     },
     {
       "key": "article",

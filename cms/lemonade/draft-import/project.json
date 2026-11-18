@@ -18,6 +18,36 @@
     "sort_order": 0
   },
   {
+    "content_id": "lemonade-cms",
+    "name": "Lemonade CMS",
+    "description": "A headless CMS for modeling, publishing, and delivering structured content to websites and apps.",
+    "image_path": "/img/lemonade-cms.webp",
+    "url": "https://lemonadecms.com/",
+    "tags": [
+      "Elixir",
+      "Phoenix",
+      "LiveView",
+      "PostgreSQL",
+      "Headless CMS"
+    ],
+    "sort_order": 1
+  },
+  {
+    "content_id": "isobar-studio",
+    "name": "Isobar Studio",
+    "description": "Create and sculpt contour artwork, then export still SVGs or seamless video loops.",
+    "image_path": "/img/isobar-studio.webp",
+    "url": "https://isobar-studio.vercel.app/",
+    "tags": [
+      "Astro",
+      "TypeScript",
+      "Tailwind CSS",
+      "D3",
+      "Creative Tools"
+    ],
+    "sort_order": 2
+  },
+  {
     "content_id": "cm9xsg6r6000208ky665y9124",
     "name": "Drag and drop website builder",
     "description": "A drag and drop website builder that allows you to create websites without coding.",
@@ -31,7 +61,7 @@
       "Drag and Drop",
       "Website Builder"
     ],
-    "sort_order": 1
+    "sort_order": 3
   },
   {
     "content_id": "cm9xsg6r6000208ky665y9127",
@@ -46,7 +76,7 @@
       "Tailwind CSS",
       "Storybook"
     ],
-    "sort_order": 2
+    "sort_order": 4
   },
   {
     "content_id": "cm9xsg6r6000208ky665y9126",
@@ -62,7 +92,7 @@
       "Teachers",
       "Students"
     ],
-    "sort_order": 3
+    "sort_order": 5
   },
   {
     "content_id": "cm9xsg6r6000208ky665y9125",
@@ -78,7 +108,7 @@
       "E-commerce",
       "Gaming"
     ],
-    "sort_order": 4
+    "sort_order": 6
   },
   {
     "content_id": "cm9xsg6r6000208ky665y9jfu",
@@ -94,7 +124,7 @@
       "Drag and Drop",
       "Task Management"
     ],
-    "sort_order": 5
+    "sort_order": 7
   },
   {
     "content_id": "cm9xsg3ev000108ky9b80ek45",
@@ -110,7 +140,7 @@
       "Job Search",
       "InfoJobs"
     ],
-    "sort_order": 6
+    "sort_order": 8
   },
   {
     "content_id": "cm9xsfxh7000008kyb21ib9km",
@@ -127,7 +157,7 @@
       "DatoCMS",
       "Content Management"
     ],
-    "sort_order": 7
+    "sort_order": 9
   },
   {
     "content_id": "cm9xsfxh7000008kyb21ib9kn",
@@ -141,6 +171,6 @@
       "Tailwind CSS",
       "Twitter Clone"
     ],
-    "sort_order": 8
+    "sort_order": 10
   }
 ]

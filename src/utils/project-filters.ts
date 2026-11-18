@@ -3,6 +3,8 @@ export const projectFilters = [
     { value: 'nuxt', label: 'Nuxt' },
     { value: 'react', label: 'React' },
     { value: 'nextjs', label: 'Next.js' },
+    { value: 'astro', label: 'Astro' },
+    { value: 'elixir', label: 'Elixir' },
 ] as const;
 
 export function normalizeTechnology(value: string): string {

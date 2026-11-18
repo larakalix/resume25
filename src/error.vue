@@ -10,10 +10,17 @@ function goHome() {
 
 <template>
     <UApp>
-        <main class="mx-auto max-w-xl px-6 py-24 text-center">
-            <h1 class="text-3xl font-medium text-title">{{ error.statusCode === 404 ? 'Page not found' : 'Something went wrong' }}</h1>
-            <p class="mt-4 text-title/80">{{ error.statusCode === 404 ? 'The page you’re looking for doesn’t exist.' : 'Please try again in a moment.' }}</p>
-            <UButton class="mt-8" color="neutral" @click="goHome">Back to home</UButton>
+        <main class="site-shell error-page">
+            <p class="wordmark">Ivan Lara.</p>
+            <h1 class="page-title">{{ error.statusCode === 404 ? 'Page not found.' : 'Something went wrong.' }}</h1>
+            <p class="page-description">{{ error.statusCode === 404 ? 'The page you’re looking for doesn’t exist.' : 'Please try again in a moment.' }}</p>
+            <UButton color="neutral" variant="outline" @click="goHome">Back to home</UButton>
         </main>
     </UApp>
 </template>
+
+<style scoped>
+.error-page { min-height:100svh; display:flex; flex-direction:column; justify-content:center; align-items:flex-start; gap:28px; padding-block:48px; }
+.error-page .wordmark { margin-bottom:32px; }
+.error-page .page-description { margin-top:0; }
+</style>

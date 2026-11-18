@@ -1,17 +1,19 @@
 import type { ContentRepositories } from '../../domain/content/repositories.ts';
 import type { ArticleContent, HomeContent } from '../../domain/content/models.ts';
+import { orderProjects } from '../../utils/project-order.ts';
 
 /** Application policy depends on repository contracts, never CMS SDKs or Vue. */
 export function createPortfolioQueries(repositories: ContentRepositories) {
     const listArticles = async () => [...await repositories.articles.listArticles()].sort((a, b) => b.date.localeCompare(a.date));
+    const listProjects = async () => orderProjects(await repositories.projects.listProjects());
     return {
         getProfile: () => repositories.profile.getProfile(),
-        listProjects: () => repositories.projects.listProjects(),
+        listProjects,
         listArticles,
         getResume: () => repositories.resume.getResume(),
         async getHome(): Promise<HomeContent> {
             const [profile, projects, articles, resume] = await Promise.all([
-                repositories.profile.getProfile(), repositories.projects.listProjects(),
+                repositories.profile.getProfile(), listProjects(),
                 listArticles(), repositories.resume.getResume(),
             ]);
             const experience = resume.experience.map(({ id, company, role, startDate, endDate }) => ({ id, company, role, startDate, endDate }));

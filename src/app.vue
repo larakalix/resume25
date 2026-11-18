@@ -1,4 +1,5 @@
 <script setup lang="ts">
+import interFont from '@fontsource-variable/inter/files/inter-latin-wght-normal.woff2?url'
 const route = useRoute()
 const runtimeConfig = useRuntimeConfig()
 const siteUrl = computed(() => String(runtimeConfig.public.siteUrl).replace(/\/$/, ''))
@@ -12,7 +13,11 @@ useSeoMeta({
   twitterCard: 'summary_large_image',
   twitterImage: () => siteUrl.value ? `${siteUrl.value}/social-preview.png` : '/social-preview.png',
 })
-useHead(() => ({ link: canonical.value ? [{ rel: 'canonical', href: canonical.value }] : [] }))
+useHead(() => ({ link: [
+  { rel: 'preload', as: 'font', type: 'font/woff2', href: interFont, crossorigin: '' },
+  { rel: 'icon', type: 'image/svg+xml', href: '/favicon.svg' },
+  ...(canonical.value ? [{ rel: 'canonical', href: canonical.value }] : []),
+] }))
 </script>
 
 <template>

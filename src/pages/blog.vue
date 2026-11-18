@@ -1,7 +1,5 @@
 <script setup lang="ts">
-import type { PageConfig } from '~/types/page';
-
-const page = usePage('blog') as PageConfig;
+const page = usePage('blog')
 </script>
 
 <template>

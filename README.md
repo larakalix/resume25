@@ -1,78 +1,60 @@
 # Ivan Lara — portfolio and resume
 
-A Nuxt 4 portfolio with typed local content, prerendered pages, responsive WebP previews, and a printable resume.
+A Nuxt 4 portfolio for recruiters and prospective clients. The restored original peach layout places the introduction and navigation sidebar beside compact recent-project rows, stacking them on smaller screens. Peach, charcoal, rust accents and locally bundled Inter Variable carry the identity. The original visual structure is adapted to the current typed content queries and CMS architecture. See the [design rules](DESIGN.md) and [restoration record](docs/portfolio-motion-direction.md).
+
+The public routes are `/`, `/projects`, `/blog`, `/resume`, `/contact`, and `/post/:slug`. The earlier 3D experiences and their supporting assets have been removed. See [design rules](DESIGN.md) and [cleanup scope](docs/cleanup-2026-11-17.md).
 
 ## Development
 
-Use Node.js 22.18+ (native TypeScript imports in the resume generator) and pnpm 10.
+Use Node.js 22.18+ for native TypeScript imports in content scripts, and pnpm 10.
 
 ```sh
 pnpm install --frozen-lockfile
 pnpm dev
 ```
 
-## Checks and production output
+## Checks and output
 
 ```sh
 pnpm lint
 pnpm typecheck
-pnpm build
 pnpm test:unit
+pnpm build
 pnpm test:site
+pnpm perf:bundle
 pnpm generate
 ```
 
-`build` produces a Nitro server and prerendered content pages. `generate` produces a static site in `.output/public`; configure your static host to serve `404.html` with HTTP status 404 for unknown URLs. No API or email delivery server is included.
+Run the production site tests and bundle report after `build`. `build` produces a Nitro server with prerendered public pages and read-only content API snapshots. `generate` produces a static site in `.output/public`; a static host must serve `404.html` with HTTP status 404 for unknown URLs. These commands do not deploy the site. Contact uses email, phone, and social links; there is no message-delivery service.
 
-## Content
+## Content and CMS preparation
 
-- `src/content/resume.json`: CMS-ready resume document, including all employment achievements, dates, skills, education, certification, and contact details.
-- `src/schemas/resume-schema.ts`: runtime content validation; inferred types live in `src/types/resume.ts`.
-- `src/data/resume.ts`: validated content boundary shared by the site. See `src/content/README.md` for the CMS mapping contract.
-- `src/data/projects.ts`: project descriptions, links, thumbnails, and optional demos.
-- `src/data/posts.ts`: authored articles. HTML is trusted local content; sanitize it before connecting an external content source.
-- `src/config/content-config.ts`: navigation and page copy.
+The canonical sources retain 11 projects, 3 articles, 7 roles with 60 achievements, 5 skill groups, 1 education record with degree paperwork pending, 1 certification, and 2 languages. Booqself and Lemonade CMS lead the project lists; Isobar Studio completes the homepage selection. Screenshot sources and regeneration details are recorded in [asset provenance](docs/asset-provenance.md).
 
-The resume text download is regenerated before builds and static generation. After editing content during development, run `node scripts/prepare-resume.mjs`. The `/resume` page includes expandable role details and print styles that include every achievement. It also offers the unchanged source PDF and a generated text download. The content is sourced from `RS_IL2026.pdf`; pending degree paperwork and completed employment dates are preserved. A remote CMS/admin dashboard is not connected.
+- `src/data/projects.ts`: project descriptions, destinations, tags, and original preview/demo paths.
+- `src/data/posts.ts`: authored articles and stable slugs. HTML is trusted local content; sanitize remotely editable HTML in a future CMS adapter.
+- `src/content/resume.json`: source-backed profile, professional facts, contacts, and download paths. [Resume model](src/content/README.md).
+- `src/config/create-content-config.ts`: shared navigation, page copy, contact links, and SEO configuration.
 
-## Images and fonts
+Typed models and repository contracts feed application queries, validated mock repositories, Nitro APIs, and Nuxt `useAsyncData` wrappers. Replace the repositories at `src/server/utils/portfolio.ts` to connect a CMS. No external content source is connected. [Architecture and migration steps](docs/content-architecture.md).
 
-Project cards load static WebP previews through a local Nuxt Image provider, with 320, 640, and 960 pixel variants. Demo controls are removed; project links open the original destinations. To regenerate previews after replacing an original asset, install Pillow and run:
+`pnpm dev`, `pnpm build`, and `pnpm generate` regenerate lightweight content summaries and the text resume. After changing resume/article sources during development, restart dev or run `node scripts/prepare-resume.mjs`. Do not edit generated summaries directly. The original PDF remains unchanged; the resume page includes every achievement in print output, regardless of disclosure state.
+
+Offline migration files remain available:
 
 ```sh
-python3 scripts/prepare-images.py
+pnpm content:export
+pnpm content:export:lemonade
 ```
 
-Commit generated previews. This avoids requiring an image transformation server on static hosting. Typography uses the platform system font stack; Material Design icons are bundled locally.
+The [Contentful export](cms/contentful/README.md) preserves its 13 content types and linked records. The [Lemonade files](cms/lemonade/README.md) include a native seven-model template, guided project/article draft imports, and a complete portable seed graph. Symbolic seed references require resolution to destination entry UUIDs. Neither command uploads media, connects an account, or publishes content.
 
-## SEO and analytics
+## Images, behavior, and metadata
 
-Set `NUXT_PUBLIC_SITE_URL` to the deployed HTTPS origin **before building** to include canonical URLs and absolute social preview URLs in prerendered HTML. It is intentionally blank by default rather than guessing a production domain.
+Project previews use committed 320/640/960px WebP variants through a local Nuxt Image provider. Original PNG/GIF files and canonical demo paths remain available. Install Pillow and run `python3 scripts/prepare-images.py` after replacing an original image, then commit the derived previews. The original social preview and raster favicon remain; `public/favicon.svg` supplies the new IL monogram. Inter Variable is bundled locally from `@fontsource-variable/inter` 5.3.0; its unmodified OFL license is delivered at `public/fonts/inter-OFL.txt`. No stock, generated or reference-site assets were added. See [asset provenance](docs/asset-provenance.md).
 
-The client-only PostHog integration loads after rendering and preserves event calls made while its SDK loads. It uses `NUXT_PUBLIC_POSTHOG_PROJECT_TOKEN` and `NUXT_PUBLIC_POSTHOG_HOST`. Keep credentials in the deployment environment or ignored local `.env` files.
+Technology filters preserve `?tech=nuxt`, `?tech=react`, and `?tech=nextjs`, including browser history. Resume disclosures include expand/collapse all. Contact copying keeps the email link usable on failure. Light/dark themes, reduced motion, visible keyboard focus, and source-backed analytics event contracts remain part of the interface. The restored pointer glow follows fine-pointer input, contracts over links/buttons and uses event-scheduled frames without an idle loop. It pauses while hidden, blurred or outside the document, and is disabled for coarse pointers, no-hover input and reduced motion. All text remains readable without enhancement.
 
-Contact currently uses direct email and social links. The unused contact-form component opens an email draft; it does not submit or claim to deliver a message.
+Set `NUXT_PUBLIC_SITE_URL` to the deployed HTTPS origin before building to emit canonical and absolute social-preview URLs. It is blank by default. Optional client-only PostHog uses `NUXT_PUBLIC_POSTHOG_PROJECT_TOKEN` and `NUXT_PUBLIC_POSTHOG_HOST`, loads after rendering, and preserves queued event calls. Future CMS credentials belong in private server runtime configuration.
 
-## Interface and interactions
-
-The current design rules live in `DESIGN.md` and `.impeccable/design.json`. The November 2026 redesign uses blue actions, platform typography, open sections, restrained image surfaces, and a functional translucent masthead. It replaces the former studio/card-wall design and cursor glow. The five public pages and article routes retain their data and interactions; unused `/studio`, `/concept`, and `/design-lab` routes remain removed. Light/dark themes, reduced motion, increased contrast, and reduced transparency are supported.
-
-The home page derives featured projects, recent roles, and latest writing from existing content. Project filters use `?tech=nuxt`, `?tech=react`, or `?tech=nextjs`; removing or invalidating that parameter shows all projects. Direct query links apply after hydration to preserve compatibility with prerendered static HTML. Resume disclosures support individual controls and expand/collapse all; print exports include all details. Contact copy failures keep the email link available.
-
-`pnpm test:unit` checks the CMS contract, filter/state utilities, clipboard failure handling, shared formatting, and actual server-rendered collection-state components using the installed Vue compiler. `pnpm test:site` checks production routes, prerendered content, images, downloads, and HTTP 404s.
-
-## Contentful-ready objects
-
-Run `pnpm content:export` to create an offline Contentful-style export from existing content. Thirteen content types cover projects, articles, pages, settings, profile, links, and linked resume sections. The adapter preserves UI contracts and source content; round-trip tests cover references, locales, IDs, dates, and invalid content. See [the migration guide](cms/contentful/README.md). No external CMS is connected.
-
-
-## Mock content architecture
-
-Published data is served through typed domain models and narrow repository ports, application queries, mock infrastructure, Nitro endpoints, and Nuxt SSR-aware query composables. The mock repositories use the existing projects, articles, and resume; they do not invent replacement content. Swap adapters at `src/server/utils/portfolio.ts` to change acquisition without modifying pages. See [content architecture and CMS replacement steps](docs/content-architecture.md).
-
-Both `pnpm build` and `pnpm generate` prerender content and mock read-only API snapshots. JSON decoding is explicit so static refresh works without a Nuxt server. Keep CMS credentials server-only, validate/map CMS output at the adapter boundary, and regenerate downloads from the same published snapshot.
-
-
-## Lemonade CMS migration files
-
-Run `pnpm content:export:lemonade` to regenerate the native schema template and source-backed migration JSON in [`cms/lemonade`](cms/lemonade/README.md). Start with `cms/lemonade/model-template.json` to create the seven models through Lemonade's model-template review flow. Individual definitions, complete seed records, and flat project/article draft files are included. The seed graph uses symbolic identities that must be resolved to real Lemonade entry UUIDs; it is not a native bulk-entry import. No live CMS connection or publishing is performed.
+Prior assembly and fluid-letter test totals, captures, bundle figures and review verdicts are historical and do not verify this restoration. Current restoration verification is pending. See [performance](docs/performance.md) for evidence boundaries; historical cleanup scope is in the [cleanup note](docs/cleanup-2026-11-17.md).

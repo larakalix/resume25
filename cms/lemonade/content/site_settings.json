@@ -129,6 +129,12 @@
           "$ref": "project:cm9xsg6r6000208ky665y9123"
         },
         {
+          "$ref": "project:lemonade-cms"
+        },
+        {
+          "$ref": "project:isobar-studio"
+        },
+        {
           "$ref": "project:cm9xsg6r6000208ky665y9124"
         },
         {
