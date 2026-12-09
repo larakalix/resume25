@@ -13,10 +13,6 @@ export type PageConfig = {
     };
 };
 
-export type Page = {
-    page: PageConfig;
-};
-
 export type Social = {
     name: string;
     href: string;

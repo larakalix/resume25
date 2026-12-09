@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import interFont from '@fontsource-variable/inter/files/inter-latin-wght-normal.woff2?url'
+import geistFont from '@fontsource-variable/geist/files/geist-latin-wght-normal.woff2?url'
 const route = useRoute()
 const runtimeConfig = useRuntimeConfig()
 const siteUrl = computed(() => String(runtimeConfig.public.siteUrl).replace(/\/$/, ''))
@@ -14,7 +14,7 @@ useSeoMeta({
   twitterImage: () => siteUrl.value ? `${siteUrl.value}/social-preview.png` : '/social-preview.png',
 })
 useHead(() => ({ link: [
-  { rel: 'preload', as: 'font', type: 'font/woff2', href: interFont, crossorigin: '' },
+  { rel: 'preload', as: 'font', type: 'font/woff2', href: geistFont, crossorigin: '' },
   { rel: 'icon', type: 'image/svg+xml', href: '/favicon.svg' },
   ...(canonical.value ? [{ rel: 'canonical', href: canonical.value }] : []),
 ] }))

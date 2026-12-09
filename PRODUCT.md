@@ -16,13 +16,13 @@ Present Ivan Lara's projects, professional experience, and writing, and make con
 
 ## Capabilities and Constraints
 
-Keep Nuxt/Vue, all supplied professional facts, project destinations and images, original demo paths, articles and slugs, five public pages, resume downloads, complete print output, technology filtering and history, disclosures, contact copy fallback, SEO, light/dark themes, and analytics event contracts. The fresh rebuild replaces the earlier worlds, characters, globe artwork, and unused implementation. No external CMS connection or deployment is authorized by this repository change.
+Keep Nuxt/Vue, all supplied professional facts, project destinations and images, original demo paths, articles and slugs, five public pages, resume downloads, complete print output, technology filtering and history, disclosures, contact copy fallback, SEO, light/dark themes, and analytics event contracts. No external CMS connection or deployment is authorized by this repository change.
 
 Keep typed content models, repository interfaces, application queries, validated local repositories, and framework adapters separate. Future CMS migration should replace server composition without changing page contracts. Existing offline Contentful and Lemonade schemas and exports remain available.
 
 ## Brand Commitments
 
-Ivan Lara. On November 17, 2026 the user selected “Original peach layout — introduction/sidebar with projects alongside it.” Restore that visual structure with peach, charcoal, rust accents and Inter Variable, adapted to the current typed CMS/query architecture. Keep the original name, full source summary, five sidebar routes, compact project rows and responsive stacked layout. A bounded decorative pointer glow retains the original cursor behavior with reduced-motion and input alternatives. This decision supersedes the project-assembly and fluid-letter proofs. Preserve inner-page functionality, professional facts and CMS boundaries. Current source tokens and layout are recorded in `DESIGN.md` and `.impeccable/design.json`.
+Ivan Lara. The portfolio closely follows [Felix](https://felix-nextjs-template-liard.vercel.app/) across every public page, using Fx components, native controls, Geist typography, upright branding and light/dark stone themes. Keep the custom cursor, visible focus and hover feedback; real professional facts, source imagery, content/CMS/query boundaries, exports and public destinations remain authoritative. Source-derived patterns live in [DESIGN.md](DESIGN.md) and [.impeccable/design.json](.impeccable/design.json). Verification is recorded in the [cleanup report](docs/cleanup.md).
 
 ## Evidence on Hand
 

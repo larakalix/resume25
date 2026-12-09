@@ -1,25 +1,31 @@
 # Asset provenance
 
-## Project previews and downloads — November 18, 2026
+## Identity and typography
 
-The catalog contains eleven projects. Booqself and Lemonade CMS lead both query results and the homepage, followed by Isobar Studio. New descriptions and technology tags come from the corresponding local project READMEs and dependency manifests. Original destinations, GIF/PNG demo files, articles and resume downloads remain intact.
+The site follows the user-selected [Felix reference](https://felix-nextjs-template-liard.vercel.app/). The upright IL header mark, project symbols, and interface icons are original SVG paths in [FxHeader](../src/components/felix/fx-header.vue) and [FxIcon](../src/components/felix/fx-icon.vue). The upright footer wordmark uses ordinary system Georgia typography. The [SVG favicon](../public/favicon.svg), raster favicon, and social preview are portfolio assets.
 
-Eight previews now use fresh public-site captures or an official product screenshot: Booqself, Lemonade CMS, Isobar Studio, the website builder, Nuxt UI Kit, Lummiq, Gamer shop and Task App DnD. The browser captures are 1440×900 without browser chrome. Lemonade uses the unmodified 1440×1080 Studio editor image supplied on its public website, showing demonstration content. Sources and exact URLs are recorded in [`public/img/sources/manifest.json`](../public/img/sources/manifest.json); capture originals are retained alongside it.
+Geist Variable 5.3.1 is self-hosted from `@fontsource-variable/geist` under its [SIL OFL license](../public/fonts/geist-OFL.txt). No external font service is required.
 
-InfoJobs and Blog with DatoCMS retain genuine UI frames from their original GIFs because their repository-declared demos return `DEPLOYMENT_NOT_FOUND` and the repositories provide no higher-resolution UI screenshots. Mweeter retains its original 1431×939 PNG, verified identical to the screenshot linked in the public repository README. No repository code-page thumbnails or fabricated application views substitute for these projects.
+The [portrait](../public/ivan-lara-portrait.webp) is a 192px-wide WebP derivative of Ivan's supplied photograph. Its [provenance sidecar](../public/ivan-lara-portrait.webp.json) records the source filename, optimization, and absence of generated content or facial alterations. The circular display crop is CSS.
 
-[`scripts/prepare-images.py`](../scripts/prepare-images.py) prefers dedicated capture sources over legacy GIF/PNG files, contains the complete image on a neutral 16:10 canvas, and writes responsive 320/640/960 filename variants plus the canonical WebP. Source pixels are never enlarged; low-resolution legacy variants therefore have smaller natural dimensions than their width-suffixed filenames. Encoded outputs stay below 100 KB. Sources are not modified, and Nuxt's static image provider continues to work without a transformation service.
+## Project imagery
 
-Offline Contentful and Lemonade exports are regenerated from the canonical project array; their schemas and adapters are unchanged. No remote CMS writes or deployment were performed. No stock or AI-generated project imagery was used.
+[The source manifest](../public/img/sources/manifest.json) records capture dates, exact URLs, dimensions, and SHA-256 hashes. Eight projects use dedicated captures: Booqself, Lemonade CMS, Isobar Studio, the website builder, Nuxt UI Kit, Lummiq, Gamer shop, and Task App DnD. Lemonade's source is its official Studio editor screenshot with demonstration content; the others are browser captures. Source files remain beside the manifest.
 
-## Portfolio identity and typography
+InfoJobs and Blog with DatoCMS derive their previews from the retained project GIFs. Mweeter uses its full-resolution PNG. The project catalog's original GIF demo URLs remain public content. Canonical WebP paths support project APIs and CMS exports; responsive variants support the current image provider.
 
-The original peach layout is restored from `1b1fb5c` and adapted to the current content architecture. Inter Variable is self-hosted from `@fontsource-variable/inter` 5.3.0 under SIL OFL 1.1. Its unmodified license is delivered at [inter-OFL.txt](../public/fonts/inter-OFL.txt). Nuxt bundles the font locally; visitors do not request a remote font service.
+## Regenerating previews
 
-`public/favicon.svg` is an original geometric IL monogram. The existing raster favicon and source-backed social preview remain compatible fallbacks. The decorative radial pointer glow adapts the original cursor behavior through event-scheduled transforms; no animation library is added.
+Install Pillow, then run:
 
-## Superseded proofs and retired assets
+```sh
+python3 scripts/prepare-images.py
+```
 
-The fluid-letter components, spring utility and Epilogue package/license have been removed. Their local backups and prior records are under ignored `.impeccable/review/warm-restore/before/`; assembly and letter proof evidence elsewhere in `.impeccable/review/` remains historical. Prior Moxen observations informed those proofs only; no reference code, imagery, logo or font was incorporated.
+[The script](../scripts/prepare-images.py) selects dedicated captures first, using GIF/PNG sources where no dedicated capture exists. It contains the complete image on a neutral 16:10 canvas, reduces source pixels without enlarging them, and writes 320/640/960 filename variants plus a canonical WebP. Small inputs can therefore produce files narrower than their filename suffix. Each encoded output is kept below 100,000 bytes. Originals are not overwritten.
 
-The retired 3D worlds, model libraries, original scene source files and their preparation pipelines remain removed. Earlier 81-file preservation audits apply to their recorded revisions; they are not fresh verification of this restoration. [Performance evidence boundaries](performance.md).
+[The local Nuxt Image provider](../src/providers/portfolio.ts) selects these committed variants without an image-transformation server. Commit the source/provenance changes and regenerated outputs together when replacing project imagery.
+
+## Resume downloads
+
+The [PDF](../public/ivan-lara-resume.pdf) is the supplied source document. The [text download](../public/ivan-lara-resume.txt) is generated from the validated [resume JSON](../src/content/resume.json) before development, build, and static generation. Replace the PDF separately when its source document changes. The resume page also includes every achievement in print output.

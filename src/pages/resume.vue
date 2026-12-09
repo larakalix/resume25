@@ -1,181 +1,202 @@
 <script setup lang="ts">
 import { formatResumeDate } from '~/utils/resume-date'
 
-const { data: resumeContent, error: resumeError } = await usePortfolioQuery('resume')
-if (!resumeContent.value) throw createError({ statusCode: resumeError.value?.statusCode ?? 503, statusMessage: 'Resume could not be loaded' })
-const resume = resumeContent.value
-const { profile } = resume
-const roles = resume.experience.map(role => ({
-    ...role,
-    featured: role.highlights.filter(item => item.featured),
-    additional: role.highlights.filter(item => !item.featured),
+const { data, error } = await usePortfolioQuery('resume')
+if (!data.value) throw createError({ statusCode: error.value?.statusCode ?? 503, statusMessage: 'Resume could not be loaded' })
+const document = data.value
+const person = document.profile
+const entries = document.experience.map(entry => ({
+    ...entry,
+    visible: entry.highlights.filter(highlight => highlight.featured),
+    extra: entry.highlights.filter(highlight => !highlight.featured),
 }))
-const roleOpen = ref<Record<string, boolean>>(Object.fromEntries(roles.map(role => [role.id, false])))
-const expandableRoles = roles.filter(role => role.additional.length)
-const allExpanded = computed(() => expandableRoles.length > 0 && expandableRoles.every(role => roleOpen.value[role.id]))
+const openEntries = ref<Record<string, boolean>>({})
+const expandable = entries.filter(entry => entry.extra.length)
+const expanded = computed(() => expandable.length > 0 && expandable.every(entry => openEntries.value[entry.id]))
 
-function toggleAllRoles() {
-    const next = !allExpanded.value
-    roleOpen.value = Object.fromEntries(roles.map(role => [role.id, next]))
+function setAllDetails() {
+    const next = !expanded.value
+    openEntries.value = Object.fromEntries(expandable.map(entry => [entry.id, next]))
 }
 
-function printResume() {
+function rememberDetails(id: string, event: Event) {
+    const element = event.currentTarget
+    if (element instanceof HTMLDetailsElement) openEntries.value[id] = element.open
+}
+
+function printDocument() {
     window.print()
 }
 
 useSeoMeta({
-    title: `${profile.name} - Resume`,
-    description: profile.summary,
-    ogTitle: `${profile.name} - Resume`,
-    ogDescription: profile.summary,
+    title: `${person.name} - Resume`,
+    description: person.summary,
+    ogTitle: `${person.name} - Resume`,
+    ogDescription: person.summary,
 })
 </script>
 
 <template>
-    <article class="resume-page">
-        <header class="page-intro resume-intro">
-            <div class="resume-heading">
-                <h1 class="page-title">{{ profile.name }}</h1>
-                <div class="resume-actions">
-                    <UButton :to="resume.downloads.pdf" external download="ivan-lara-resume.pdf" color="primary" class="resume-action">Download PDF <AtMotionArrow /></UButton>
-                    <UButton :to="resume.downloads.text" external download="ivan-lara-resume.txt" color="primary" variant="outline" class="resume-action">Download text resume</UButton>
-                    <UButton color="primary" variant="ghost" class="resume-action" @click="printResume">Print</UButton>
-                </div>
+    <article class="cv-document">
+        <header class="f-page-head">
+            <h1 class="f-page-title">Resume</h1>
+            <p class="f-lede">{{ person.summary }}</p>
+            <div class="cv-downloads">
+                <a class="f-button" :href="document.downloads.pdf" download="ivan-lara-resume.pdf"><FxIcon name="download" />Download PDF</a>
+                <a class="f-text-button" :href="document.downloads.text" download="ivan-lara-resume.txt">Download text resume</a>
+                <button class="f-text-button" type="button" @click="printDocument">Print</button>
             </div>
-            <p class="resume-headline">{{ profile.headline }}</p>
-            <p class="resume-location">{{ profile.location }}<span v-if="profile.openToRelocate"> · Open to relocate</span></p>
-            <ul class="resume-contact">
-                <li><a :href="`mailto:${profile.email}`">{{ profile.email }}</a></li>
-                <li><a :href="profile.phoneHref">{{ profile.phone }}</a></li>
-                <li v-for="link in profile.links" :key="link.url"><a :href="link.url">{{ link.label }} <AtMotionArrow /></a></li>
-            </ul>
-            <p class="page-description">{{ profile.summary }}</p>
+            <div class="cv-person">
+                <p>{{ person.name }} <span aria-hidden="true">·</span> {{ person.headline }}</p>
+                <p>{{ person.location }}<span v-if="person.openToRelocate"> · Open to relocate</span></p>
+                <ul class="cv-address" aria-label="Contact details">
+                    <li><a :href="`mailto:${person.email}`">{{ person.email }}</a></li>
+                    <li><a :href="person.phoneHref">{{ person.phone }}</a></li>
+                    <li v-for="link in person.links" :key="link.url"><a :href="link.url">{{ link.label }} <FxIcon name="arrow" /></a></li>
+                </ul>
+            </div>
         </header>
-        <nav class="resume-section-nav" aria-label="Resume sections">
+
+        <nav class="cv-jump" aria-label="Resume sections">
             <a href="#experience-title">Experience</a>
             <a href="#skills-title">Skills</a>
             <a href="#education-title">Education</a>
             <a href="#certification-title">Certification</a>
             <a href="#languages-title">Languages</a>
         </nav>
-        <div class="resume-layout">
-            <section aria-labelledby="experience-title" class="resume-experience">
-                <div class="section-heading resume-section-heading">
-                    <h2 id="experience-title" class="section-title">Experience</h2>
-                    <UButton v-if="expandableRoles.length" color="primary" variant="ghost" class="resume-expand-all" :aria-expanded="allExpanded" @click="toggleAllRoles">{{ allExpanded ? 'Collapse all' : 'Expand all' }} <span aria-hidden="true">{{ allExpanded ? '−' : '+' }}</span></UButton>
-                </div>
-                <section v-for="role in roles" :key="role.id" :aria-labelledby="`role-${role.id}`" class="resume-role">
-                    <div class="resume-dates">
-                        <time :datetime="role.startDate">{{ formatResumeDate(role.startDate) }}</time>
-                        <span aria-hidden="true">—</span>
-                        <time v-if="role.endDate" :datetime="role.endDate">{{ formatResumeDate(role.endDate) }}</time>
-                        <span v-else>Present</span>
-                    </div>
-                    <div class="resume-role-main">
+
+        <section class="cv-section" aria-labelledby="experience-title">
+            <div class="cv-section-top">
+                <FxSectionHeading id="experience-title" title="Experience" />
+                <button v-if="expandable.length" class="f-text-button cv-expand" type="button" :aria-expanded="expanded" @click="setAllDetails">{{ expanded ? 'Collapse all' : 'Expand all' }} <span aria-hidden="true">{{ expanded ? '−' : '+' }}</span></button>
+            </div>
+            <div class="cv-timeline">
+                <section v-for="entry in entries" :key="entry.id" class="cv-entry" :aria-labelledby="`role-${entry.id}`">
+                    <span class="cv-emblem"><FxIcon name="briefcase" /></span>
+                    <div class="cv-entry-body">
                         <header>
-                            <h3 :id="`role-${role.id}`">{{ role.company }}</h3>
-                            <p class="resume-role-title">{{ role.role }}</p>
-                            <p class="resume-role-location">{{ role.location }}<span v-if="role.remote"> · Remote</span></p>
+                            <div class="cv-entry-heading">
+                                <h3 :id="`role-${entry.id}`">{{ entry.company }}</h3>
+                                <p class="cv-dates"><time :datetime="entry.startDate">{{ formatResumeDate(entry.startDate) }}</time><span aria-hidden="true">—</span><time v-if="entry.endDate" :datetime="entry.endDate">{{ formatResumeDate(entry.endDate) }}</time><span v-else>Present</span></p>
+                            </div>
+                            <p class="cv-role">{{ entry.role }}</p>
+                            <p class="cv-location">{{ entry.location }}<span v-if="entry.remote"> · Remote</span></p>
                         </header>
-                        <ul class="resume-achievements">
-                            <li v-for="item in role.featured" :key="item.id">{{ item.text }}</li>
+                        <ul class="cv-highlights">
+                            <li v-for="highlight in entry.visible" :key="highlight.id">{{ highlight.text }}</li>
                         </ul>
-                        <UCollapsible v-if="role.additional.length" v-model:open="roleOpen[role.id]" class="resume-details">
-                            <template #default="{ open }">
-                                <UButton color="primary" variant="link" class="resume-more" :aria-label="`${open ? 'Hide' : 'Show'} more about ${role.company}`">{{ open ? 'Show less' : `Show ${role.additional.length} more details` }} <span aria-hidden="true">{{ open ? '−' : '+' }}</span></UButton>
-                            </template>
-                            <template #content>
-                                <ul class="resume-achievements resume-additional">
-                                    <li v-for="item in role.additional" :key="item.id">{{ item.text }}</li>
-                                </ul>
-                            </template>
-                        </UCollapsible>
-                        <ul class="resume-achievements resume-print-details">
-                            <li v-for="item in role.additional" :key="item.id">{{ item.text }}</li>
+                        <details v-if="entry.extra.length" class="cv-more" :open="openEntries[entry.id]" @toggle="rememberDetails(entry.id, $event)">
+                            <summary :aria-label="`${openEntries[entry.id] ? 'Hide' : 'Show'} more about ${entry.company}`"><span>{{ openEntries[entry.id] ? 'Show less' : `Show ${entry.extra.length} more details` }}</span></summary>
+                            <ul class="cv-highlights cv-extra">
+                                <li v-for="highlight in entry.extra" :key="highlight.id">{{ highlight.text }}</li>
+                            </ul>
+                        </details>
+                        <ul class="cv-highlights cv-print-extra">
+                            <li v-for="highlight in entry.extra" :key="highlight.id">{{ highlight.text }}</li>
                         </ul>
-                        <p class="resume-technologies"><span>Technologies</span>{{ role.technologies.join(' · ') }}</p>
+                        <p class="cv-stack"><span>Technologies</span> {{ entry.technologies.join(' · ') }}</p>
                     </div>
                 </section>
-            </section>
-            <aside aria-label="Skills and qualifications" class="resume-qualifications">
-                <section class="resume-qualification">
-                    <h2 id="skills-title">Skills</h2>
-                    <div v-for="group in resume.skillGroups" :key="group.id" class="resume-skill-group">
-                        <h3>{{ group.label }}</h3>
-                        <p>{{ group.items.join(' · ') }}</p>
-                    </div>
-                </section>
-                <section class="resume-qualification">
-                    <h2 id="education-title">Education</h2>
-                    <div v-for="item in resume.education" :key="item.id" class="resume-qualification-item">
-                        <h3>{{ item.institution }}</h3>
-                        <p>{{ item.qualification }}</p>
-                        <p>{{ formatResumeDate(item.date) }} · {{ item.status }}</p>
-                    </div>
-                </section>
-                <section class="resume-qualification">
-                    <h2 id="certification-title">Certification</h2>
-                    <div v-for="item in resume.certifications" :key="item.id" class="resume-qualification-item">
-                        <h3>{{ item.issuer }}</h3>
-                        <p>{{ item.name }}</p>
-                        <p>{{ formatResumeDate(item.date) }}</p>
-                    </div>
-                </section>
-                <section class="resume-qualification">
-                    <h2 id="languages-title">Languages</h2>
-                    <ul class="resume-languages">
-                        <li v-for="language in resume.languages" :key="language.name"><span>{{ language.name }}</span>{{ language.proficiency }}</li>
-                    </ul>
-                </section>
-            </aside>
-        </div>
+            </div>
+        </section>
+
+        <section class="cv-section" aria-labelledby="skills-title">
+            <FxSectionHeading id="skills-title" title="Skills" />
+            <dl class="cv-skills">
+                <div v-for="group in document.skillGroups" :key="group.id"><dt>{{ group.label }}</dt><dd>{{ group.items.join(' · ') }}</dd></div>
+            </dl>
+        </section>
+
+        <section class="cv-section" aria-labelledby="education-title">
+            <FxSectionHeading id="education-title" title="Education" />
+            <div v-for="item in document.education" :key="item.id" class="cv-qualification">
+                <div class="cv-qualification-heading"><h3>{{ item.institution }}</h3><time :datetime="item.date">{{ formatResumeDate(item.date) }}</time></div>
+                <p>{{ item.qualification }}</p>
+                <p class="cv-location">{{ item.status }}</p>
+            </div>
+        </section>
+
+        <section class="cv-section" aria-labelledby="certification-title">
+            <FxSectionHeading id="certification-title" title="Certification" />
+            <div v-for="item in document.certifications" :key="item.id" class="cv-qualification">
+                <div class="cv-qualification-heading"><h3>{{ item.issuer }}</h3><time :datetime="item.date">{{ formatResumeDate(item.date) }}</time></div>
+                <p>{{ item.name }}</p>
+            </div>
+        </section>
+
+        <section class="cv-section" aria-labelledby="languages-title">
+            <FxSectionHeading id="languages-title" title="Languages" />
+            <dl class="cv-skills">
+                <div v-for="language in document.languages" :key="language.name"><dt>{{ language.name }}</dt><dd>{{ language.proficiency }}</dd></div>
+            </dl>
+        </section>
     </article>
 </template>
 
 <style scoped>
-.resume-intro { max-width:none; }
-.resume-heading { display:flex; flex-wrap:wrap; align-items:flex-end; justify-content:space-between; gap:2rem; }
-.resume-actions { display:flex; flex-wrap:wrap; gap:.6rem; padding-bottom:.4rem; }
-.resume-action { min-height:44px; border-radius:6px; padding-inline:1rem; }
-.resume-headline { margin-top:1.5rem; font-size:clamp(1.4rem,2.5vw,2rem); letter-spacing:-.035em; line-height:1.35; }
-.resume-location { color:var(--color-paragraph); font-size:.875rem; margin-top:.65rem; }
-.resume-contact { display:flex; flex-wrap:wrap; column-gap:2rem; margin-top:1rem; }
-.resume-contact a { display:inline-flex; align-items:center; gap:.4rem; min-height:44px; font-size:.875rem; }
-.resume-contact a:hover { color:var(--color-accent); }
-.resume-intro .page-description { max-width:72ch; margin-top:1.25rem; }
-.resume-section-nav { position:sticky; top:0; z-index:20; display:flex; flex-wrap:wrap; gap:.5rem 2rem; background:var(--color-surface); padding:.6rem 1.25rem; margin-bottom:3.5rem; }
-.resume-section-nav a { display:inline-flex; align-items:center; min-height:44px; font-size:.875rem; color:var(--color-title); }
-.resume-section-nav a:hover { color:var(--color-accent); }
-.resume-layout { display:grid; grid-template-columns:minmax(0,1fr) minmax(220px,280px); gap:clamp(2rem,6vw,6rem); }
-.resume-experience { min-width:0; }
-.resume-section-heading { margin-bottom:2rem; }
-.resume-expand-all { gap:.7rem; min-height:44px; border-radius:6px; }
-.resume-role { display:grid; grid-template-columns:110px minmax(0,1fr); gap:1.75rem; padding:2rem 1.5rem 3rem; margin-bottom:1.5rem; }
-.resume-role:nth-of-type(2n) { background:var(--color-surface); }
-.resume-dates { display:flex; flex-direction:column; gap:.15rem; padding-top:.3rem; color:var(--color-paragraph); font-size:.8125rem; font-variant-numeric:tabular-nums; }
-.resume-dates > span[aria-hidden] { line-height:1; }
-.resume-role-main { min-width:0; }
-.resume-role-main h3 { font-size:clamp(1.6rem,2.5vw,2rem); font-weight:500; line-height:1.2; letter-spacing:-.04em; }
-.resume-role-title { margin-top:.6rem; font-size:1rem; line-height:1.5; }
-.resume-role-location { margin-top:.4rem; color:var(--color-paragraph); font-size:.8125rem; }
-.resume-achievements { display:grid; gap:1rem; list-style:disc; padding-left:1.1rem; margin-top:1.5rem; color:var(--color-title); }
-.resume-achievements li { font-size:1rem; line-height:1.8; padding-left:.25rem; }
-.resume-more { min-height:44px; padding-inline:0; margin-top:1rem; gap:.75rem; }
-.resume-additional { margin-top:.75rem; margin-bottom:.75rem; }
-.resume-print-details { display:none; }
-.resume-technologies { margin-top:1.75rem; color:var(--color-title); font-size:.875rem; line-height:1.75; }
-.resume-technologies > span { display:block; margin-bottom:.35rem; color:var(--color-title); font-size:.875rem; font-weight:600; }
-.resume-qualifications { display:flex; flex-direction:column; gap:2.5rem; padding-top:.35rem; }
-.resume-qualification { padding:1.5rem; background:var(--color-surface); }
-.resume-qualification h2 { font-size:1.25rem; font-weight:500; letter-spacing:-.025em; margin-bottom:1.5rem; }
-.resume-skill-group + .resume-skill-group,.resume-qualification-item + .resume-qualification-item { margin-top:1.5rem; }
-.resume-qualification h3 { font-size:.875rem; font-weight:500; line-height:1.5; margin-bottom:.45rem; }
-.resume-qualification p { color:var(--color-paragraph); font-size:.9375rem; line-height:1.75; }
-.resume-languages { display:grid; gap:1rem; color:var(--color-title); font-size:.9375rem; }
-.resume-languages span { display:block; color:var(--color-title); margin-bottom:.2rem; }
-#experience-title,#skills-title,#education-title,#certification-title,#languages-title { scroll-margin-top:6rem; }
-@media (max-width:1100px) { .resume-heading { align-items:flex-start; flex-direction:column; gap:1.5rem; } .resume-layout { grid-template-columns:minmax(0,1fr) 240px; gap:2.5rem; } .resume-role { grid-template-columns:90px minmax(0,1fr); gap:1.25rem; } }
-@media (max-width:850px) { .resume-layout { grid-template-columns:1fr; } .resume-qualifications { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:2rem; } .resume-section-nav { column-gap:1.4rem; margin-bottom:2.5rem; } }
-@media (max-width:540px) { .resume-role { grid-template-columns:1fr; gap:1rem; padding-inline:1rem; } .resume-dates { flex-direction:row; align-items:center; gap:.45rem; } .resume-qualifications { grid-template-columns:1fr; } .resume-section-nav { column-gap:1.1rem; } .resume-section-nav a { font-size:.8125rem; } .resume-actions { gap:.5rem; } .resume-action { font-size:.75rem; padding-inline:.8rem; } }
-@media print { .resume-actions,.resume-details,.resume-expand-all,.resume-section-nav { display:none !important; } .resume-print-details { display:grid; } .resume-layout { display:block; } .resume-qualifications { display:block; margin-top:2rem; } .resume-qualification { margin-top:2rem; background:transparent; padding:0; } .resume-intro { padding-top:0; padding-bottom:1.5rem; } .resume-intro .page-title { font-size:2.5rem; } .resume-role { grid-template-columns:90px minmax(0,1fr); padding:1.5rem 0; background:transparent; margin-bottom:0; } .resume-role:nth-of-type(2n) { background:transparent; } .resume-role h3 { break-after:avoid; } .resume-role li,.resume-qualification { break-inside:avoid; } .resume-achievements { color:var(--color-paragraph); } }
+.cv-downloads { display:flex; flex-wrap:wrap; align-items:center; gap:4px 16px; margin-top:22px; }
+.cv-downloads :is(a,button) { font-size:13px; }
+.cv-downloads :deep(svg) { width:15px; height:15px; }
+.cv-person { margin-top:20px; color:var(--f-muted); font-size:13px; line-height:1.7; }
+.cv-person > p:first-child { color:var(--f-ink); }
+.cv-address { display:flex; flex-wrap:wrap; gap:0 20px; list-style:none; padding:0; margin:3px 0 0; }
+.cv-address a { display:inline-flex; align-items:center; gap:4px; min-height:44px; }
+.cv-address :deep(svg) { width:12px; height:12px; }
+.cv-jump { display:flex; flex-wrap:wrap; gap:0 20px; border-block:1px solid var(--f-line); }
+.cv-jump a { display:flex; align-items:center; min-height:44px; color:var(--f-muted); font-size:13px; }
+.cv-address a:hover,.cv-jump a:hover { color:var(--f-ink); }
+.cv-section { margin-top:80px; }
+.cv-section-top { display:grid; grid-template-columns:minmax(0,1fr) auto; gap:12px; align-items:center; margin-bottom:22px; }
+.cv-expand { gap:6px; min-height:44px; padding-inline:4px; font-size:13px; white-space:nowrap; }
+.cv-entry { position:relative; display:grid; grid-template-columns:40px minmax(0,1fr); gap:16px; padding-bottom:32px; }
+.cv-entry:not(:last-child)::before { content:""; position:absolute; left:20px; top:48px; bottom:8px; width:1px; background:var(--f-line); }
+.cv-emblem { display:grid; place-items:center; width:40px; height:40px; border:1px solid var(--f-line); border-radius:9px; background:var(--f-bg); }
+.cv-emblem :deep(svg) { width:17px; height:17px; }
+.cv-entry-body { min-width:0; }
+.cv-entry-heading,.cv-qualification-heading { display:flex; justify-content:space-between; align-items:baseline; flex-wrap:wrap; gap:4px 16px; }
+.cv-entry-heading h3,.cv-qualification h3 { margin:0; color:var(--f-ink); font-size:15px; font-weight:500; line-height:1.6; letter-spacing:-.01em; }
+.cv-dates { display:flex; flex-wrap:wrap; align-items:center; gap:5px; margin:0; color:var(--f-muted); font-size:13px; line-height:1.6; font-variant-numeric:tabular-nums; }
+.cv-role { margin:3px 0 0; color:var(--f-ink); font-size:14px; line-height:1.6; }
+.cv-location { margin:3px 0 0; color:var(--f-muted); font-size:13px; line-height:1.7; }
+.cv-highlights { display:grid; gap:8px; list-style:disc; padding-left:16px; margin:20px 0 0; color:var(--f-muted); }
+.cv-highlights li { padding-left:2px; font-size:14px; line-height:1.8; }
+.cv-more { margin-top:8px; }
+.cv-more summary { display:flex; align-items:center; gap:8px; width:fit-content; min-height:44px; color:var(--f-ink); font-size:13px; cursor:pointer; list-style:none; }
+.cv-more summary::-webkit-details-marker { display:none; }
+.cv-more summary::after { content:"+"; }
+.cv-more[open] summary::after { content:"−"; }
+.cv-more summary:hover { text-decoration:underline; text-underline-offset:4px; }
+.cv-extra { margin-top:4px; margin-bottom:8px; }
+.cv-print-extra { display:none; }
+.cv-stack { margin:16px 0 0; color:var(--f-muted); font-size:13px; line-height:1.8; }
+.cv-stack > span { margin-right:5px; color:var(--f-ink); font-weight:500; }
+.cv-skills { margin-top:20px; }
+.cv-skills > div { display:grid; grid-template-columns:140px minmax(0,1fr); gap:20px; padding-block:13px; border-bottom:1px solid var(--f-line); }
+.cv-skills dt { color:var(--f-ink); font-size:14px; font-weight:500; line-height:1.8; }
+.cv-skills dd { margin:0; color:var(--f-muted); font-size:14px; line-height:1.8; }
+.cv-qualification { margin-top:24px; }
+.cv-qualification-heading time { color:var(--f-muted); font-size:13px; font-variant-numeric:tabular-nums; }
+.cv-qualification > p:not(.cv-location) { margin:4px 0 0; color:var(--f-muted); font-size:14px; line-height:1.8; }
+#experience-title,#skills-title,#education-title,#certification-title,#languages-title,[id^="role-"] { scroll-margin-top:32px; }
+@media (max-width:540px) {
+    .cv-section { margin-top:56px; }
+    .cv-jump { column-gap:16px; }
+    .cv-downloads { gap:4px 12px; }
+    .cv-entry { grid-template-columns:32px minmax(0,1fr); gap:12px; }
+    .cv-emblem { width:32px; height:32px; border-radius:7px; }
+    .cv-entry:not(:last-child)::before { left:16px; top:40px; }
+    .cv-entry-heading { flex-direction:column; align-items:flex-start; gap:3px; }
+    .cv-dates { font-size:12px; }
+    .cv-skills > div { grid-template-columns:1fr; gap:3px; }
+}
+@media print {
+    .cv-downloads,.cv-jump,.cv-more,.cv-expand { display:none !important; }
+    .cv-print-extra { display:grid; }
+    .cv-section { margin-top:24px; }
+    .cv-entry { grid-template-columns:1fr; padding-bottom:24px; }
+    .cv-emblem,.cv-entry::before { display:none; }
+    .cv-section-top { display:block; }
+    .cv-entry h3 { break-after:avoid; }
+    .cv-highlights li,.cv-qualification { break-inside:avoid; }
+}
 </style>

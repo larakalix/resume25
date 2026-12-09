@@ -1,1 +1,1 @@
-export type { Resume, Experience as ResumeExperience } from '../domain/content/models';
+export type { Resume } from '../domain/content/models';

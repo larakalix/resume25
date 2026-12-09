@@ -16,7 +16,7 @@ export default defineNuxtConfig({
     serverDir: "src/server",
     // Shared CMS adapters also run directly in Node's TypeScript export/test scripts.
     typescript: { tsConfig: { compilerOptions: { allowImportingTsExtensions: true } } },
-    css: ["~/assets/css/main.css"],
+    css: ["~/assets/css/felix.css"],
     modules: [
         "@nuxtjs/color-mode",
         "@nuxt/eslint",
@@ -63,10 +63,6 @@ export default defineNuxtConfig({
     },
     components: [{ path: "~/components", pathPrefix: false }],
     icon: {
-        serverBundle: { collections: ["mdi"] },
-        clientBundle: { icons: [
-            "mdi:github", "mdi:linkedin", "mdi:instagram", "mdi:weather-sunny", "mdi:weather-night", "mdi:loading", "mdi:arrow-top-right", "mdi:arrow-right", "mdi:arrow-left", "mdi:arrow-down", "mdi:plus", "mdi:minus", "mdi:close", "mdi:menu", "mdi:check", "mdi:content-copy", "mdi:download", "mdi:chevron-down", "mdi:check-outline"
-        ] },
         fallbackToApi: false,
     },
     ui: {

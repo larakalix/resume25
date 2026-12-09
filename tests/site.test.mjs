@@ -31,7 +31,7 @@ const decode = html => html.replaceAll('&amp;', '&').replaceAll('&#39;', "'").re
 const pageHtml = path => readFile(`.output/public${path === '/' ? '' : path}/index.html`, 'utf8');
 const pages = [
     ['/', document.profile.name],
-    ['/projects', 'All projects'],
+    ['/projects', 'Projects'],
     ['/blog', posts[0].title],
     ['/contact', 'Get in touch'],
     ['/resume', 'Download text resume'],
@@ -71,7 +71,7 @@ test('project gallery preserves every project, destination, tag and static respo
     }
     assert.match(body, /aria-label="Filter projects by technology"/);
     for (const label of ['All', 'Nuxt', 'React', 'Next.js', 'Astro', 'Elixir']) assert.ok(body.includes(label));
-    const projectHeadings = [...body.matchAll(/<h3\b[^>]*>[\s\S]*?<\/h3>/g)].map(match => match[0]);
+    const projectHeadings = [...body.matchAll(/<h2\b[^>]*>[\s\S]*?<\/h2>/g)].map(match => match[0]);
     assert.ok(projectHeadings[0].includes('Booqself'));
     assert.ok(projectHeadings[1].includes('Lemonade CMS'));
 });
@@ -155,7 +155,7 @@ test('resume retains every role, achievement, skill, qualification, language and
     assert.equal(await textResponse.text(), text);
 });
 
-test('homepage retains source identity and professional navigation without world rendering', async () => {
+test('homepage retains source identity and professional navigation', async () => {
     const html = await pageHtml('/');
     const body = decode(bodyOf(html));
     assert.ok(body.includes(document.profile.name));
@@ -168,10 +168,11 @@ test('homepage retains source identity and professional navigation without world
     assert.ok(!/<meta[^>]+name="robots"[^>]+noindex/.test(html));
     for (const project of projects.slice(0, 3)) {
         assert.ok(body.includes(project.name));
-        assert.ok(body.includes(`aria-label="Visit ${project.name}"`), 'Without JavaScript, thumbnails remain usable external links');
         assert.ok(body.includes(`href="${project.url}"`));
     }
-    assert.ok(!body.includes('data-project-preview-trigger'), 'Client-only preview controls must not become dead SSR buttons');
+    assert.ok(!body.includes('data-project-preview-trigger'), 'Retired preview UI must not ship');
+    assert.ok(!body.includes('project-card-interactive'), 'The fresh UI excludes the retired card-play surface');
+    assert.ok(!body.includes('Play with the projects'));
     for (const [path] of pages) {
         const page = await pageHtml(path);
         const nav = page.match(/<nav\b[^>]*aria-label="Main navigation"[^>]*>[\s\S]*?<\/nav>/)?.[0];
@@ -181,7 +182,7 @@ test('homepage retains source identity and professional navigation without world
             assert.ok(anchors.some(anchor => anchor.includes(`href="${destination}"`)), `${path}: ${destination}`);
         }
         if (path !== '/') {
-            const header = page.match(/<header\b[^>]*class="site-header"[^>]*>[\s\S]*?<\/header>/)?.[0];
+            const header = page.match(/<header\b[^>]*class="f-header"[^>]*>[\s\S]*?<\/header>/)?.[0];
             const headerAnchors = header?.match(/<a\b[^>]*>/g) ?? [];
             assert.ok(headerAnchors.some(anchor => anchor.includes('href="/"') && /aria-label="[^"]+ home"/.test(anchor)), `${path}: accessible home link`);
             const expected = path.startsWith('/post/') ? '/blog' : path;
@@ -190,8 +191,8 @@ test('homepage retains source identity and professional navigation without world
     }
 });
 
-test('missing articles and retired world or preview routes return 404 without redirects', async () => {
-    const paths = ['/post/does-not-exist', '/does-not-exist', '/not-found', '/character-lab', '/neighborhood', '/art-study', '/courtyard-world', '/studio', '/concept', '/design-lab'];
+test('missing articles and unknown pages return 404 without redirects', async () => {
+    const paths = ['/post/does-not-exist', '/does-not-exist', '/not-found'];
     for (const path of paths) {
         const response = await fetch(`${origin}${path}`, { redirect: 'manual', headers: { accept: 'text/html' } });
         assert.equal(response.status, 404, path);
@@ -201,7 +202,25 @@ test('missing articles and retired world or preview routes return 404 without re
     }
 });
 
-test('homepage eager JavaScript excludes resume achievements, article bodies and 3D renderer code', async () => {
+test('the fresh personal index binds writing and experience to the published source', async () => {
+    const body = decode(bodyOf(await pageHtml('/')));
+    const latest = [...posts].sort((a, b) => b.date.localeCompare(a.date)).slice(0, 2);
+    for (const article of latest) {
+        assert.ok(body.includes(article.title));
+        assert.ok(body.includes('href="/post/' + article.slug + '"'));
+    }
+    for (const role of document.experience.slice(0, 3)) {
+        assert.ok(body.includes(role.company));
+        assert.ok(body.includes(role.role));
+        assert.ok(body.includes('href="/resume#role-' + role.id + '"'));
+    }
+    assert.ok(body.includes('href="mailto:' + document.profile.email + '"'));
+    assert.match(body, /<details\b[^>]*class="f-mobile-menu"/);
+    assert.match(body, /<summary\b[^>]*aria-label="Toggle navigation menu"/);
+    assert.ok(!body.includes('Subscribe'), 'Contact remains a working destination rather than an unconnected newsletter form');
+});
+
+test('homepage eager JavaScript excludes full resume achievements and article bodies', async () => {
     const { clientBundleReport } = await import('../scripts/client-bundle-report.mjs');
     const report = await clientBundleReport();
     const scripts = (await Promise.all(report.files.map(path => readFile(`.output/public/${path}`, 'utf8')))).join('\n');
@@ -214,7 +233,6 @@ test('homepage eager JavaScript excludes resume achievements, article bodies and
         assert.ok(!scripts.includes(bodyHeading), `Article body shipped: ${post.slug}`);
     }
     assert.ok(report.initialJsBytes > 0);
-    assert.ok(!scripts.includes('THREE.WebGLRenderer'));
 });
 
 test('public content APIs retain source parity, summary DTOs and article adjacency', async () => {
