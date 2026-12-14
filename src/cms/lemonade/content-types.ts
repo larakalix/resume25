@@ -1,4 +1,5 @@
-import type { LemonadeField, LemonadeModel, LemonadeModelTemplate, PortfolioSource } from './types';
+import type { PortfolioSource } from '../../domain/content/models';
+import type { LemonadeField, LemonadeModel, LemonadeModelTemplate } from './types';
 
 const field = (key: string, label: string, type: LemonadeField['type'] = 'text', required = true, options: Partial<LemonadeField> = {}): LemonadeField => ({ key, label, type, required, ...options });
 const model = (key: string, name: string, fields: LemonadeField[], singleton = false): LemonadeModel => ({ key, name, fields, ...(singleton ? { singleton: true } : {}) });

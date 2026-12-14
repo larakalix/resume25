@@ -1,12 +1,3 @@
-import type { Project, Article, Resume } from '../../domain/content/models';
-import type { createContentConfig } from '../../config/create-content-config';
-
-export interface PortfolioSource {
-    projects: Project[];
-    posts: Article[];
-    resume: Resume;
-    config: ReturnType<typeof createContentConfig>;
-}
 export interface LemonadeField {
     key: string;
     label: string;
@@ -25,3 +16,10 @@ export interface LemonadeModelTemplate {
 /** Migration-only identities. These are not CMS entry UUIDs or a native entry-import envelope. */
 export interface SeedEntry { seed_key: string; content_type: string; fields: Record<string, unknown> }
 export interface SeedDocument { format: 'resume25-lemonade-seed'; version: 1; root: string; entries: SeedEntry[] }
+
+/** Native content-only import for existing Lemonade models. References use file-local type:id strings. */
+export interface LemonadeEntryFile {
+    format: 'lemonade-entries';
+    version: 1;
+    entries: Record<string, { id: string; fields: Record<string, unknown> }[]>;
+}

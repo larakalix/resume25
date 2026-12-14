@@ -160,7 +160,9 @@ test('homepage retains source identity and professional navigation', async () =>
     const body = decode(bodyOf(html));
     assert.ok(body.includes(document.profile.name));
     assert.ok(body.includes(document.profile.headline));
-    assert.ok(body.includes(document.profile.summary));
+    const { createContentConfig } = await import('../src/config/create-content-config.ts');
+    assert.ok(body.includes(createContentConfig(document).pages.get('home').subtitle));
+    assert.ok(html.includes(document.profile.summary), 'The full professional summary remains in metadata');
     assert.ok(!body.includes('data-experience='));
     assert.ok(!body.includes('data-scene='));
     assert.ok(!body.includes('/models/'));
@@ -236,6 +238,10 @@ test('homepage eager JavaScript excludes full resume achievements and article bo
 });
 
 test('public content APIs retain source parity, summary DTOs and article adjacency', async () => {
+    const { createContentConfig } = await import('../src/config/create-content-config.ts');
+    const { pages, ...settings } = createContentConfig(document);
+    const site = await (await fetch(`${origin}/api/portfolio/site`)).json();
+    assert.deepEqual(site, { ...settings, profile: document.profile, pages: Object.fromEntries(pages) });
     const home = await (await fetch(`${origin}/api/portfolio/home`)).json();
     assert.deepEqual(home.profile, document.profile);
     assert.deepEqual(home.skillGroups, document.skillGroups);
@@ -258,6 +264,25 @@ test('public content APIs retain source parity, summary DTOs and article adjacen
         assert.equal(result.next?.id ?? null, sorted[index + 1]?.id ?? null);
     }
     assert.equal((await fetch(`${origin}/api/portfolio/articles/does-not-exist`)).status, 404);
+});
+
+test('uncached CMS requests return a redacted service error without leaking credentials', async () => {
+    const secret = 'invalid-key-do-not-expose-in-responses';
+    const failing = spawn(process.execPath, ['.output/server/index.mjs'], {
+        env: { ...process.env, HOST: '127.0.0.1', PORT: '4185', NUXT_CONTENT_PROVIDER: 'lemonade', NUXT_LEMONADE_PROJECT_ID: '10000000-0000-4000-8000-000000000001', NUXT_LEMONADE_PUBLIC_KEY: secret },
+        stdio: ['ignore', 'pipe', 'pipe'],
+    });
+    try {
+        const ready = await Promise.race([once(failing.stdout, 'data').then(([chunk]) => chunk.toString().includes('Listening')), once(failing, 'exit').then(() => false)]);
+        assert.ok(ready);
+        // Published API snapshots stay frozen until rebuild; exercise a route that reaches the server source.
+        const response = await fetch('http://127.0.0.1:4185/api/portfolio/articles/unpublished-probe');
+        assert.equal(response.status, 503);
+        const body = await response.text();
+        assert.ok(body.includes('Portfolio content is temporarily unavailable'));
+        assert.ok(!body.includes(secret));
+        assert.ok(!body.includes('publicKey'));
+    } finally { failing.kill(); }
 });
 
 test('the social preview remains served from the generated site', async () => {

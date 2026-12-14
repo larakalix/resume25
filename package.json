@@ -11,17 +11,18 @@
     "postinstall": "nuxt prepare",
     "prebuild": "node scripts/prepare-resume.mjs",
     "pregenerate": "node scripts/prepare-resume.mjs",
-    "lint": "eslint src nuxt.config.ts scripts/prepare-resume.mjs scripts/export-contentful.mjs scripts/client-bundle-report.mjs scripts/export-lemonade.mjs",
+    "lint": "eslint src nuxt.config.ts scripts/prepare-resume.mjs scripts/client-bundle-report.mjs scripts/export-lemonade.mjs scripts/check-content.mjs",
     "typecheck": "nuxt typecheck",
     "test:site": "node --test tests/site.test.mjs",
     "test:resume": "node --test tests/resume.test.mjs",
-    "test:unit": "node --test tests/resume.test.mjs tests/interaction-utils.test.mjs tests/contentful.test.mjs tests/content-summaries.test.mjs tests/portfolio-queries.test.mjs tests/lemonade.test.mjs",
+    "test:unit": "node --test tests/resume.test.mjs tests/interaction-utils.test.mjs tests/bootstrap-profile.test.mjs tests/portfolio-queries.test.mjs tests/lemonade.test.mjs tests/lemonade-source.test.mjs tests/content-service.test.mjs",
     "perf:bundle": "node scripts/client-bundle-report.mjs",
-    "content:export": "node scripts/export-contentful.mjs",
-    "content:export:lemonade": "node scripts/export-lemonade.mjs"
+    "content:export:lemonade": "node scripts/export-lemonade.mjs",
+    "cms:check": "node scripts/check-content.mjs"
   },
   "dependencies": {
     "@fontsource-variable/geist": "^5.3.1",
+    "@lemonadecms/client": "0.2.4",
     "@nuxt/eslint": "1.3.0",
     "@nuxt/icon": "1.12.0",
     "@nuxt/image": "1.10.0",
@@ -30,6 +31,7 @@
     "eslint": "^9.25.1",
     "nuxt": "^4.4.8",
     "posthog-js": "1.399.1",
+    "sanitize-html": "^2.18.2",
     "tailwindcss": "^4.1.4",
     "typescript": "^5.8.3",
     "valibot": "^1.0.0",
@@ -39,6 +41,7 @@
   "packageManager": "pnpm@10.9.0+sha512.0486e394640d3c1fb3c9d43d49cf92879ff74f8516959c235308f5a8f62e2e19528a65cdc2a3058f587cde71eba3d5b56327c8c33a97e4c4051ca48a10ca2d5f",
   "devDependencies": {
     "@types/node": "^22.15.0",
+    "@types/sanitize-html": "^2.16.2",
     "vue-tsc": "^3.3.12"
   }
 }

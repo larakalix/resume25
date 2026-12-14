@@ -3,6 +3,7 @@
   "version": 1,
   "model_template": "model-template.json",
   "seed_content": "seed-content.json",
+  "entry_file": "entries.json",
   "root_seed_key": "site_settings:main",
   "model_count": 7,
   "entry_count": 28,
@@ -67,5 +68,6 @@
     }
   ],
   "identity_policy": "seed_key and $ref are migration-only. Resolve entry references to Lemonade-generated UUIDs before writing drafts. Embedded IDs are deterministic UUIDv5 values.",
+  "entry_file_policy": "entries.json uses native type:id file-local references; Lemonade resolves them to generated entry UUIDs during import. All entries become drafts.",
   "assets_policy": "Preserve local/HTTPS paths as text. No asset upload or URL download is implied."
 }

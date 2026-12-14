@@ -28,7 +28,7 @@ function trackArticle(article: ArticleSummary) {
     <div class="f-article-list" :class="{ 'f-article-list-compact': compact }">
         <section v-for="group in groups" :key="group.year" class="f-article-year" :aria-label="group.year ? `${group.year} articles` : 'Writing'">
             <FxSectionHeading v-if="!compact" :title="group.year" :meta="`${group.articles.length} ${group.articles.length === 1 ? 'article' : 'articles'}`" />
-            <ul>
+            <ul data-focus-list>
                 <li v-for="article in group.articles" :key="article.id">
                     <NuxtLink :to="`/post/${article.slug}`" class="f-article-row f-reactive-row" data-cursor="Read" @click="trackArticle(article)">
                         <span class="f-article-mark" aria-hidden="true"><FxIcon name="document" /></span>

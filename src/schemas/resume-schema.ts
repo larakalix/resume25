@@ -3,7 +3,8 @@ import * as v from 'valibot';
 const text = v.pipe(v.string(), v.trim(), v.minLength(1));
 const month = v.pipe(v.string(), v.regex(/^\d{4}-(0[1-9]|1[0-2])$/));
 const httpsUrl = v.pipe(v.string(), v.url(), v.startsWith('https://'));
-const downloadPath = v.pipe(v.string(), v.regex(/^\/[a-z0-9-]+\.(pdf|txt)$/));
+const pdfDownload = v.union([v.pipe(v.string(), v.regex(/^\/[a-z0-9-]+\.pdf$/)), httpsUrl]);
+const textDownload = v.union([v.pipe(v.string(), v.regex(/^\/[a-z0-9-]+\.txt$/)), httpsUrl]);
 const uniqueIds = (items: { id: string }[]) => new Set(items.map(item => item.id)).size === items.length;
 
 const experienceSchema = v.pipe(v.object({
@@ -37,5 +38,5 @@ export const resumeSchema = v.object({
     education: v.pipe(v.array(v.object({ id: text, institution: text, qualification: text, date: month, status: text })), v.check(items => uniqueIds(items), 'Education IDs must be unique')),
     certifications: v.pipe(v.array(v.object({ id: text, issuer: text, name: text, date: month })), v.check(items => uniqueIds(items), 'Certification IDs must be unique')),
     languages: v.array(v.object({ name: text, proficiency: text })),
-    downloads: v.object({ pdf: downloadPath, text: downloadPath }),
+    downloads: v.object({ pdf: pdfDownload, text: textDownload }),
 });

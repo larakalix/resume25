@@ -42,7 +42,7 @@ async function copyAddress() {
     <div class="reach-page">
         <header class="f-page-head">
             <h1 class="f-page-title">{{ page.title }}</h1>
-            <p class="f-lede">For a project, an engineering opportunity, or a conversation about the web, start with an email.</p>
+            <p class="f-lede">{{ page.description }}</p>
         </header>
 
         <section v-if="profile" class="reach-addresses" aria-label="Contact options">
@@ -55,7 +55,7 @@ async function copyAddress() {
                 </button>
             </div>
             <p class="reach-feedback" role="status" aria-live="polite" aria-atomic="true">{{ feedback }}</p>
-            <ul class="reach-links">
+            <ul class="reach-links" data-focus-list>
                 <li v-for="destination in destinations" :key="destination.href">
                     <a :href="destination.href" class="reach-row reach-link" target="_blank" rel="noopener noreferrer" data-cursor="Visit" @click="trackDestination(destination.name)">
                         <span class="reach-label">{{ destination.name }}</span>

@@ -7,6 +7,7 @@ export function createPortfolioQueries(repositories: ContentRepositories) {
     const listArticles = async () => [...await repositories.articles.listArticles()].sort((a, b) => b.date.localeCompare(a.date));
     const listProjects = async () => orderProjects(await repositories.projects.listProjects());
     return {
+        getSite: () => repositories.site.getSite(),
         getProfile: () => repositories.profile.getProfile(),
         listProjects,
         listArticles,

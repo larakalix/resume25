@@ -3,7 +3,7 @@ const mode = useColorMode()
 function switchTheme() { mode.preference = mode.value === 'dark' ? 'light' : 'dark' }
 </script>
 <template>
-  <button type="button" class="f-theme-switch" aria-label="Toggle theme" data-cursor="Theme" @click="switchTheme">
+  <button type="button" class="f-theme-switch" aria-label="Toggle theme" @click="switchTheme">
     <FxIcon name="sun" class="f-theme-day" /><FxIcon name="moon" class="f-theme-night" />
   </button>
 </template>

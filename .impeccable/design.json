@@ -1,6 +1,6 @@
 {
   "schemaVersion": 2,
-  "generatedAt": "2026-12-09T14:56:35Z",
+  "generatedAt": "2026-12-09T15:37:06Z",
   "title": "Design System: Ivan Lara",
   "extensions": {
     "colorMeta": {
@@ -243,6 +243,96 @@
           "oklch(84% 0.0199 58.17)",
           "oklch(95% 0.0199 58.17)"
         ]
+      },
+      "home-accent-light": {
+        "role": "primary",
+        "displayName": "Home Accent Light",
+        "canonical": "#2558ad",
+        "tonalRamp": [
+          "oklch(15% 0.1468 260.09)",
+          "oklch(26% 0.1468 260.09)",
+          "oklch(38% 0.1468 260.09)",
+          "oklch(49% 0.1468 260.09)",
+          "oklch(61% 0.1468 260.09)",
+          "oklch(72% 0.1468 260.09)",
+          "oklch(84% 0.1468 260.09)",
+          "oklch(95% 0.1468 260.09)"
+        ]
+      },
+      "home-accent-dark": {
+        "role": "primary",
+        "displayName": "Home Accent Dark",
+        "canonical": "#9dbbfa",
+        "tonalRamp": [
+          "oklch(15% 0.0960 264.63)",
+          "oklch(26% 0.0960 264.63)",
+          "oklch(38% 0.0960 264.63)",
+          "oklch(49% 0.0960 264.63)",
+          "oklch(61% 0.0960 264.63)",
+          "oklch(72% 0.0960 264.63)",
+          "oklch(84% 0.0960 264.63)",
+          "oklch(95% 0.0960 264.63)"
+        ]
+      },
+      "home-hover-light": {
+        "role": "neutral",
+        "displayName": "Home Hover Light",
+        "canonical": "#edf2fa",
+        "tonalRamp": [
+          "oklch(15% 0.0120 259.82)",
+          "oklch(26% 0.0120 259.82)",
+          "oklch(38% 0.0120 259.82)",
+          "oklch(49% 0.0120 259.82)",
+          "oklch(61% 0.0120 259.82)",
+          "oklch(72% 0.0120 259.82)",
+          "oklch(84% 0.0120 259.82)",
+          "oklch(95% 0.0120 259.82)"
+        ]
+      },
+      "home-hover-dark": {
+        "role": "neutral",
+        "displayName": "Home Hover Dark",
+        "canonical": "#1c2636",
+        "tonalRamp": [
+          "oklch(15% 0.0333 259.61)",
+          "oklch(26% 0.0333 259.61)",
+          "oklch(38% 0.0333 259.61)",
+          "oklch(49% 0.0333 259.61)",
+          "oklch(61% 0.0333 259.61)",
+          "oklch(72% 0.0333 259.61)",
+          "oklch(84% 0.0333 259.61)",
+          "oklch(95% 0.0333 259.61)"
+        ]
+      },
+      "home-selection-light": {
+        "role": "neutral",
+        "displayName": "Home Selection Light",
+        "canonical": "#dbe6fa",
+        "tonalRamp": [
+          "oklch(15% 0.0297 262.54)",
+          "oklch(26% 0.0297 262.54)",
+          "oklch(38% 0.0297 262.54)",
+          "oklch(49% 0.0297 262.54)",
+          "oklch(61% 0.0297 262.54)",
+          "oklch(72% 0.0297 262.54)",
+          "oklch(84% 0.0297 262.54)",
+          "oklch(95% 0.0297 262.54)"
+        ]
+      },
+      "home-selection-dark": {
+        "role": "neutral",
+        "displayName": "Home Selection Dark",
+        "canonical": "#304466",
+        "tonalRamp": [
+          "oklch(15% 0.0636 260.61)",
+          "oklch(26% 0.0636 260.61)",
+          "oklch(38% 0.0636 260.61)",
+          "oklch(49% 0.0636 260.61)",
+          "oklch(61% 0.0636 260.61)",
+          "oklch(72% 0.0636 260.61)",
+          "oklch(84% 0.0636 260.61)",
+          "oklch(95% 0.0636 260.61)"
+        ]
       }
     },
     "typographyMeta": {
@@ -252,7 +342,7 @@
       },
       "profile": {
         "displayName": "Profile",
-        "purpose": "Compact homepage identity."
+        "purpose": "Homepage name at 21px, reducing to the dedicated mobile role below 640px."
       },
       "page-title": {
         "displayName": "Page title",
@@ -313,6 +403,26 @@
       "keyboard": {
         "displayName": "Keyboard",
         "purpose": "Search shortcut keycaps."
+      },
+      "profile-mobile": {
+        "displayName": "Profile mobile",
+        "purpose": "Homepage name below 640px."
+      },
+      "home-lead": {
+        "displayName": "Home lead",
+        "purpose": "Approved home-page subtitle, at most 36ch."
+      },
+      "home-lead-mobile": {
+        "displayName": "Home lead mobile",
+        "purpose": "Homepage lead below 640px."
+      },
+      "featured-category": {
+        "displayName": "Featured category",
+        "purpose": "Home project category derived from existing tags."
+      },
+      "featured-description-mobile": {
+        "displayName": "Featured description mobile",
+        "purpose": "Full featured project description below 640px."
       }
     },
     "shadows": [
@@ -346,17 +456,17 @@
       {
         "name": "ease-felix",
         "value": "cubic-bezier(.2,.8,.2,1)",
-        "purpose": "Fresh route and cursor easing."
+        "purpose": "Existing cursor and list-feedback easing."
       },
       {
         "name": "route-enter",
-        "value": "180ms",
-        "purpose": "Opacity-only content entry."
+        "value": "360ms; 40ms group stagger capped at 120ms; 480ms total",
+        "purpose": "16px upward content fade; anchor destinations fade in place. Reduced motion uses zero duration."
       },
       {
         "name": "route-leave",
         "value": "100ms",
-        "purpose": "Opacity-only content leave."
+        "purpose": "Quick outgoing-page opacity fade; persistent chrome stays outside page motion."
       },
       {
         "name": "cursor-contraction",
@@ -367,6 +477,16 @@
         "name": "cursor-opacity",
         "value": "140ms",
         "purpose": "Fresh cursor visibility feedback."
+      },
+      {
+        "name": "home-featured-preview",
+        "value": "220ms; scale(1.02)",
+        "purpose": "Homepage screenshot hover/focus feedback, removed for reduced motion."
+      },
+      {
+        "name": "page-reveal-ease",
+        "value": "cubic-bezier(.22,1,.36,1)",
+        "purpose": "Page content entrances and quick exits."
       }
     ],
     "breakpoints": [
@@ -464,15 +584,23 @@
       "description": "Upright Georgia serif footer wordmark at the source size and placement.",
       "html": "<span class=\"ds-signature\" aria-hidden=\"true\">Ivan.</span>",
       "css": ".ds-signature { color:var(--f-ink); font-family:Georgia,serif; font-size:28px; font-style:normal; font-weight:400; letter-spacing:-2px; }.ds-signature{display:inline-block;line-height:1.625;}"
+    },
+    {
+      "name": "Homepage featured project",
+      "kind": "card",
+      "refersTo": "featured-project",
+      "description": "Homepage-only framed screenshot with a tag-derived category and full source description. The frame is 176px on desktop and 112px on mobile; other pages retain their existing project index. This sample uses the light homepage tokens.",
+      "html": "<div class=\"ds-home\"><ul class=\"ds-featured-projects\"><li><a class=\"ds-featured-project\" href=\"https://www.booqself.com/\" target=\"_blank\" rel=\"noopener noreferrer\"><span class=\"ds-featured-preview\" aria-hidden=\"true\"><img src=\"data:image/webp;base64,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\" width=\"320\" height=\"200\" alt=\"\"></span><span class=\"ds-featured-copy\"><span class=\"ds-featured-heading\"><span class=\"ds-featured-name\">Booqself</span><svg class=\"ds-featured-arrow\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.5\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M6 18 18 6M6 6h12v12\"/></svg></span><span class=\"ds-featured-category\">Booking</span><span class=\"ds-featured-description\">A booking page for customers. An appointment system for businesses.</span></span></a></li></ul></div>",
+      "css": ".ds-home{--home-accent:#2558ad;--home-hover:#edf2fa;--home-focus:var(--home-accent);font-family:'Geist Variable',Geist,Arial,sans-serif;}\n.ds-featured-projects { margin:0; padding:0; list-style:none; }\n.ds-featured-projects>li+li { border-top:1px solid var(--f-line); }\n.ds-featured-project { display:flex; align-items:center; gap:20px; min-width:0; min-height:148px; margin-inline:-10px; padding:16px 10px; border-radius:10px; color:var(--f-ink); text-decoration:none; }\na.ds-featured-project:hover,a.ds-featured-project:focus-visible { background:var(--home-hover,var(--f-hover)); }\n.ds-featured-project:focus-visible { outline-color:var(--home-focus,var(--f-focus)); }\n.ds-featured-preview { display:block; flex:0 0 176px; width:176px; padding:7px; overflow:hidden; border:1px solid var(--f-line); border-radius:8px; background:var(--f-panel); }\n.ds-featured-preview img { display:block; width:100%; height:auto; aspect-ratio:1.6; object-fit:contain; border:1px solid var(--f-line); border-radius:3px; background:var(--f-bg); transition:transform 220ms var(--f-ease); }\na.ds-featured-project:hover .ds-featured-preview img,a.ds-featured-project:focus-visible .ds-featured-preview img { transform:scale(1.02); }\n.ds-featured-copy { display:flex; flex:1; flex-direction:column; min-width:0; }\n.ds-featured-heading { display:flex; align-items:center; justify-content:space-between; gap:12px; }\n.ds-featured-name { color:var(--f-ink); font-size:15px; font-weight:500; line-height:1.5; letter-spacing:-.01em; overflow-wrap:anywhere; }\n.ds-featured-arrow { flex-shrink:0; width:13px; height:13px; color:var(--f-muted); }\na.ds-featured-project:hover .ds-featured-name,a.ds-featured-project:focus-visible .ds-featured-name,a.ds-featured-project:hover .ds-featured-arrow,a.ds-featured-project:focus-visible .ds-featured-arrow { color:var(--home-accent,var(--f-ink)); }\n.ds-featured-category { margin-top:1px; color:var(--home-accent,var(--f-muted)); font-size:12px; line-height:1.5; }\n.ds-featured-description { margin-top:6px; color:var(--f-muted); font-size:14px; line-height:1.6; overflow-wrap:anywhere; }\n@media(max-width:639px) {\n  .ds-featured-project { align-items:flex-start; gap:14px; min-height:0; padding-block:16px; }\n  .ds-featured-preview { flex-basis:112px; width:112px; padding:4px; margin-top:3px; }\n  .ds-featured-heading { gap:8px; }\n  .ds-featured-description { font-size:13px; line-height:1.6; }\n}\n@media(prefers-reduced-motion:reduce) {\n  .ds-featured-preview img { transition:none; }\n  a.ds-featured-project:hover .ds-featured-preview img,a.ds-featured-project:focus-visible .ds-featured-preview img { transform:none; }\n}\n.ds-home a{transition:color 160ms,background-color 160ms,border-color 160ms;}.ds-featured-project:focus-visible{outline:2px solid var(--home-focus);outline-offset:4px;}@media(prefers-reduced-motion:reduce){.ds-home a{transition:none;}}"
     }
   ],
   "narrative": {
     "northStar": "Felix personal index, rebuilt",
-    "overview": "[Felix](https://felix-nextjs-template-liard.vercel.app/) is the visual reference for the portfolio. Compact identity, stone-coloured surfaces, small headings, thin rules and generous vertical space let the source-backed work lead.\n\n[Felix CSS](src/assets/css/felix.css), the [Fx components](src/components/felix/), and rewritten [pages](src/pages/) define the system. Nuxt UI supplies the UApp shell; the visible controls use native HTML. The custom cursor, visible focus and hover emphasis support the native controls. Content, CMS/query boundaries, factual records, imagery, and public destinations remain governed by [PRODUCT.md](PRODUCT.md). This source-derived record is verified by the [current cleanup and regression report](docs/cleanup.md).",
+    "overview": "[Felix](https://felix-nextjs-template-liard.vercel.app/) is the shared visual baseline. A user-approved homepage refinement adds a clearer personal lead, permanent project screenshots, and scoped blue accents within the same 640px Geist layout. The header, footer, cursor, theme behavior, and other public pages keep the shared system.\n\n[Felix CSS](src/assets/css/felix.css), the [Fx components](src/components/felix/), and rewritten [pages](src/pages/) define the system. Nuxt UI supplies the UApp shell; the visible controls use native HTML. The custom cursor, visible focus and hover emphasis support the native controls. Content, CMS/query boundaries, factual records, imagery, and public destinations remain governed by [PRODUCT.md](PRODUCT.md). The [cleanup report](docs/cleanup.md) records baseline verification. The current homepage refinement and its checks are recorded in the homepage surface brief.",
     "keyCharacteristics": [
       "A centered 640px column across all public pages.",
-      "Stone light and dark themes with restrained tonal feedback.",
-      "Compact Geist typography, ruled lists, and real project imagery.",
+      "Stone light and dark themes with blue accents scoped to the homepage.",
+      "A clear homepage identity and permanent work previews; compact editorial lists elsewhere.",
       "Native controls with a newly implemented cursor, focus, and hover system."
     ],
     "rules": [
@@ -483,13 +611,13 @@
       }
     ],
     "dos": [
-      "**Do** use the fresh `--f-*` tokens and Fx source components across every public page.",
+      "**Do** use shared `--f-*` tokens and Fx components, with the approved homepage overrides kept local.",
       "**Do** preserve source facts, imagery, destinations, content/query boundaries, and factual exports.",
       "**Do** keep row text readable during hover and keyboard focus.",
       "**Do** retain native controls, direct links, visible focus, and reduced-motion alternatives."
     ],
     "donts": [
-      "**Don't** bypass shared tokens or duplicate shell components.",
+      "**Don't** spread homepage blue, identity scale, or featured-preview styling to other pages without an explicit direction.",
       "**Don't** add card grids or bordered topic badges to the compact editorial lists.",
       "**Don't** substitute template employers, projects, testimonials, or unverified professional claims.",
       "**Don't** claim browser, device, or deployment verification without current evidence."

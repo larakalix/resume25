@@ -25,7 +25,7 @@ function projectSymbol(project: Project) {
 
 <template>
     <div class="f-project-list">
-        <ul class="f-project-index" aria-label="Projects">
+        <ul class="f-project-index" aria-label="Projects" data-focus-list>
             <li v-for="project in projects" :key="project.id">
                 <component
                     :is="detailed || project.url ? 'a' : 'div'"

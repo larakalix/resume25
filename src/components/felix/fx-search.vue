@@ -53,13 +53,13 @@ onMounted(() => window.addEventListener('keydown', shortcut))
 onBeforeUnmount(() => { alive = false; window.removeEventListener('keydown', shortcut); dialog.value?.close() })
 </script>
 <template>
-  <button ref="opener" class="f-search-open" type="button" aria-label="Search portfolio" data-cursor="Search" @click="openSearch"><kbd>⌘</kbd><kbd>K</kbd></button>
+  <button ref="opener" class="f-search-open" type="button" aria-label="Search portfolio" @click="openSearch"><kbd>⌘</kbd><kbd>K</kbd></button>
   <dialog ref="search" class="f-search-dialog" aria-labelledby="search-title" @close="onClose" @keydown.esc.prevent.stop="closeSearch" @click="event => { if (event.target === dialog) closeSearch() }">
     <div class="f-search-top"><label id="search-title" for="portfolio-search">Search the portfolio</label><button class="f-search-close" type="button" aria-label="Close search" @click="closeSearch"><FxIcon name="close" /></button></div>
     <input id="portfolio-search" ref="input" v-model="text" type="search" autocomplete="off" placeholder="Projects, articles, pages…">
     <p v-if="pending" class="f-search-status" role="status">Loading projects and articles…</p>
     <p v-if="failed" class="f-search-status" role="status">Pages are available. Projects and articles could not load. <button type="button" class="f-inline-link" @click="loadIndex">Try again</button></p>
-    <ul class="f-search-results">
+    <ul class="f-search-results" data-focus-list>
       <li v-for="result in results" :key="result.href"><NuxtLink :to="result.href" @click="closeSearch"><span>{{ result.label }}</span><span>{{ result.description }}</span></NuxtLink></li>
     </ul>
     <p v-if="!pending && !results.length" class="f-search-status" role="status">No matches. Try a project name or “Resume”.</p>

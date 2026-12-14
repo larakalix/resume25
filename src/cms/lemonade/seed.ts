@@ -2,7 +2,8 @@ import { createHash } from 'node:crypto';
 import { parse, array } from 'valibot';
 import { projectSchema, postSchema, pageSchema, settingsSchema } from '../../schemas/portfolio-schema.ts';
 import { resumeSchema } from '../../schemas/resume-schema.ts';
-import type { PortfolioSource, SeedDocument, SeedEntry } from './types';
+import type { PortfolioSource } from '../../domain/content/models';
+import type { SeedDocument, SeedEntry } from './types';
 
 // RFC 4122 UUIDv5, URL namespace. These identify embedded instances, never CMS entries.
 function componentId(name: string): string {
