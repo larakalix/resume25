@@ -16,13 +16,15 @@ Present Ivan Lara's projects, professional experience, and writing, and make con
 
 ## Capabilities and Constraints
 
-Keep Nuxt/Vue, all supplied professional facts, project destinations and images, original demo paths, articles and slugs, five public pages, resume downloads, complete print output, technology filtering and history, disclosures, contact copy fallback, SEO, light/dark themes, and analytics event contracts. No external CMS connection or deployment is authorized by this repository change.
+Keep Nuxt/Vue, supplied professional facts, public project/image/demo destinations, article slugs, five public pages, resume downloads and complete print output, technology/history filters, native disclosures/search, contact copy fallback, SEO, light/dark themes, and analytics contracts.
 
-Keep typed content models, repository interfaces, application queries, validated local repositories, and framework adapters separate. Future CMS migration should replace server composition without changing page contracts. Existing offline Contentful and Lemonade schemas and exports remain available.
+Content uses provider-neutral publication models and repository/query contracts. Select the bundled local source by default or the read-only Lemonade published source through private environment configuration. Site settings, profile, navigation, page copy, projects, articles, and resume share the selected provider and validation. Credentials remain on the server; a selected CMS failure is surfaced rather than replaced with local data.
+
+Preserve the separation between content acquisition and presentation, generic JSON DTOs, offline Lemonade migration files, factual exports, and source download URLs. Prerendered publications require a rebuild/redeploy after CMS publication or provider/credential changes; server cache TTL does not make them update instantly. Remote workspace/model setup, imports, publication, media uploads and deployment are user-controlled steps. No remote CMS has been connected or written for this change.
 
 ## Brand Commitments
 
-Ivan Lara. The portfolio closely follows [Felix](https://felix-nextjs-template-liard.vercel.app/) across every public page, using Fx components, native controls, Geist typography, upright branding and light/dark stone themes. Keep the custom cursor, visible focus and hover feedback; real professional facts, source imagery, content/CMS/query boundaries, exports and public destinations remain authoritative. Source-derived patterns live in [DESIGN.md](DESIGN.md) and [.impeccable/design.json](.impeccable/design.json). Verification is recorded in the [cleanup report](docs/cleanup.md).
+Ivan Lara. The portfolio closely follows [Felix](https://felix-nextjs-template-liard.vercel.app/) across every public page, using Fx components, native controls, Geist typography, upright branding and light/dark stone themes. A user-approved homepage refinement adds a stronger personal lead, permanent project screenshot previews, and locally scoped blue accents while preserving the shared layout and all other pages. Keep the custom cursor, visible focus and hover feedback; real professional facts, source imagery, content/CMS/query boundaries, exports and public destinations remain authoritative. Source-derived patterns live in [DESIGN.md](DESIGN.md) and [.impeccable/design.json](.impeccable/design.json). Verification is recorded in the [cleanup report](docs/cleanup.md).
 
 ## Evidence on Hand
 

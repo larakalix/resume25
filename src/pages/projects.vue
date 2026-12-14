@@ -22,7 +22,7 @@ function chooseTechnology(technology: string) {
     <div class="f-projects-page">
         <header class="f-page-head">
             <h1 class="f-page-title">{{ page.title }}</h1>
-            <p class="f-lede">Products, reusable interfaces and tools. A selection of my work, with the details and a link to each project.</p>
+            <p class="f-lede">{{ page.description }}</p>
         </header>
         <div class="f-project-filters">
             <div role="group" aria-label="Filter projects by technology" class="f-filter-options">

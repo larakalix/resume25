@@ -1,5 +1,4 @@
 // https://nuxt.com/docs/api/configuration/nuxt-config
-import { posts } from "./src/data/posts";
 
 export default defineNuxtConfig({
     compatibilityDate: "2024-11-01",
@@ -15,7 +14,10 @@ export default defineNuxtConfig({
     srcDir: "src/",
     serverDir: "src/server",
     // Shared CMS adapters also run directly in Node's TypeScript export/test scripts.
-    typescript: { tsConfig: { compilerOptions: { allowImportingTsExtensions: true } } },
+    typescript: {
+        tsConfig: { compilerOptions: { allowImportingTsExtensions: true } },
+        nodeTsConfig: { compilerOptions: { allowImportingTsExtensions: true } },
+    },
     css: ["~/assets/css/felix.css"],
     modules: [
         "@nuxtjs/color-mode",
@@ -25,6 +27,14 @@ export default defineNuxtConfig({
         "@nuxt/ui",
     ],
     runtimeConfig: {
+        contentProvider: 'local',
+        lemonade: {
+            projectId: '',
+            publicKey: '',
+            locale: '',
+            rootEntryId: '',
+            cacheTtlSeconds: 60,
+        },
         public: {
             siteUrl: "",
             posthog: {
@@ -39,7 +49,6 @@ export default defineNuxtConfig({
     },
     app: {
         head: { htmlAttrs: { lang: "en" } },
-        pageTransition: { name: 'portfolio-page', mode: 'out-in' },
     },
     routeRules: {
         "/": { prerender: true },
@@ -53,12 +62,20 @@ export default defineNuxtConfig({
         typescript: { tsConfig: { compilerOptions: { allowImportingTsExtensions: true } } },
         prerender: {
             routes: [
-                ...posts.map(post => `/post/${post.slug}`),
-                '/api/portfolio/home', '/api/portfolio/profile', '/api/portfolio/projects',
+                '/api/portfolio/site', '/api/portfolio/home', '/api/portfolio/profile', '/api/portfolio/projects',
                 '/api/portfolio/articles/list', '/api/portfolio/resume',
-                ...posts.map(post => `/api/portfolio/articles/${post.slug}`),
             ],
             ignore: ["/not-found"],
+        },
+        hooks: {
+            async 'prerender:routes'(routes) {
+                const { contentSettingsFromEnvironment, createContentRepositories } = await import('./src/infrastructure/content/content-service.ts');
+                const repositories = createContentRepositories(contentSettingsFromEnvironment(process.env));
+                for (const article of await repositories.articles.listArticles()) {
+                    routes.add(`/post/${article.slug}`);
+                    routes.add(`/api/portfolio/articles/${article.slug}`);
+                }
+            },
         },
     },
     components: [{ path: "~/components", pathPrefix: false }],

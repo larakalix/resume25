@@ -23,6 +23,24 @@ export interface Resume {
     languages: { name: string; proficiency: string }[];
     downloads: { pdf: string; text: string };
 }
+export interface PageContent {
+    title: string; subtitle?: string; description: string;
+    action?: { text: string; href: string };
+    meta: { title: string; description: string; keywords: string };
+}
+export interface SocialLink { name: string; href: string; icon: string }
+export interface SiteSettings {
+    app: { title: string; description: string };
+    navItems: { name: string; path: string }[];
+    socials: SocialLink[];
+    contactLinks: { name: string; href: string }[];
+}
+/** Authoring configuration; Map preserves the source page order. */
+export interface SiteConfig extends SiteSettings { pages: Map<string, PageContent>; blog: never[] }
+/** JSON-safe published site settings, shared by server APIs and Nuxt payloads. */
+export interface SiteContent extends SiteSettings { profile: Profile; pages: Record<string, PageContent>; blog: never[] }
+/** A complete provider-neutral publication snapshot. */
+export interface PortfolioSource { projects: Project[]; posts: Article[]; resume: Resume; config: SiteConfig }
 export interface HomeContent { profile: Profile; projects: Project[]; experience: RoleSummary[]; articles: ArticleSummary[]; skillGroups: Resume['skillGroups'] }
 export interface ArticleContent { article: Article; previous: ArticleSummary | null; next: ArticleSummary | null }
-export interface ContentQueries { home: HomeContent; projects: Project[]; articles: ArticleSummary[]; profile: Profile; resume: Resume }
+export interface ContentQueries { home: HomeContent; projects: Project[]; articles: ArticleSummary[]; profile: Profile; resume: Resume; site: SiteContent }

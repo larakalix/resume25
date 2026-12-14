@@ -17,11 +17,24 @@ test('invalid CMS dates, duplicate IDs and unsafe links are rejected', () => {
         doc => { doc.experience[0].highlights[1].id = doc.experience[0].highlights[0].id; },
         doc => { doc.profile.links[0].url = 'javascript:alert(1)'; },
         doc => { doc.downloads.pdf = '//example.com/resume.pdf'; },
+        doc => { doc.downloads.text = '/../../outside.txt'; },
+        doc => { doc.downloads.pdf = 'javascript:alert(1)'; },
+        doc => { doc.downloads.pdf = 'http://example.com/resume.pdf'; },
+        doc => { doc.downloads.text = '/resume.pdf'; },
+        doc => { doc.downloads.pdf = '/resume.txt'; },
     ]) {
         const candidate = structuredClone(document);
         mutate(candidate);
         assert.equal(safeParse(resumeSchema, candidate).success, false);
     }
+});
+
+test('CMS download destinations accept published HTTPS assets and preserve existing local paths', () => {
+    const candidate = structuredClone(document);
+    candidate.downloads.pdf = 'https://assets.example.com/resume.pdf';
+    candidate.downloads.text = 'https://assets.example.com/resume.txt';
+    assert.deepEqual(safeParse(resumeSchema, candidate).output?.downloads, candidate.downloads);
+    assert.deepEqual(safeParse(resumeSchema, document).output?.downloads, document.downloads);
 });
 
 test('CMS accepts added or removed roles, updated achievements, and current employment', () => {

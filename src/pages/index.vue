@@ -1,12 +1,12 @@
 <script setup lang="ts">
 import { formatResumeDate } from '~/utils/resume-date'
-usePage('home')
+const page = usePage('home')
 const { data: home, status, error, refresh } = await usePortfolioQuery('home')
 const { config } = useContent()
+const github = config.socials.find(item => item.name === 'GitHub')
 const analytics = usePostHog()
 function viewProjects() { analytics?.capture('view_all_projects_clicked') }
 function contact() { analytics?.capture('contact_cta_clicked',{ cta_text:'Get in touch',cta_href:'/contact' }) }
-function projectDestination(name: string) { const project = home.value?.projects.find(item => item.name === name); return project ? `/projects#project-${project.id}` : '/projects' }
 </script>
 <template>
   <div v-if="home" class="f-home">
@@ -16,13 +16,18 @@ function projectDestination(name: string) { const project = home.value?.projects
         <div><h1 id="visitor-introduction">{{ home.profile.name }}</h1><div class="f-person-meta"><span>{{ home.profile.headline }}</span><span>{{ home.profile.location.replace(/\bNC\b/, 'North Carolina') }}</span></div></div>
       </div>
       <div class="f-introduction-copy">
-        <p>{{ home.profile.summary }}</p>
-        <p>Recent work includes <NuxtLink :to="projectDestination('Booqself')" class="f-inline-link">Booqself</NuxtLink>, <NuxtLink :to="projectDestination('Lemonade CMS')" class="f-inline-link">Lemonade CMS</NuxtLink> and <NuxtLink :to="projectDestination('Isobar Studio')" class="f-inline-link">Isobar Studio</NuxtLink>. I write about <NuxtLink to="/blog" class="f-inline-link">frontend development</NuxtLink> and share code on <a :href="config.socials.find(item => item.name === 'GitHub')?.href" class="f-inline-link"><FxIcon name="github" /> GitHub</a>. For project enquiries or engineering opportunities, say hello by <a :href="`mailto:${home.profile.email}`" class="f-inline-link" @click="contact"><FxIcon name="mail" /> email</a>.</p>
+        <p class="f-introduction-lead">{{ page.subtitle }}</p>
+        <p>{{ page.description }} Explore my <NuxtLink to="/projects" class="f-inline-link">projects</NuxtLink> or read my <NuxtLink to="/blog" class="f-inline-link">development notes</NuxtLink>.</p>
       </div>
+      <nav class="f-introduction-actions" aria-label="Introduction links">
+        <a v-if="github" :href="github.href" class="f-introduction-action"><FxIcon name="github" /><span>GitHub</span></a>
+        <a :href="`mailto:${home.profile.email}`" class="f-introduction-action" @click="contact"><FxIcon name="mail" /><span>Email</span></a>
+        <NuxtLink to="/resume" class="f-introduction-action"><FxIcon name="document" /><span>Resume</span></NuxtLink>
+      </nav>
     </section>
     <section class="f-home-section" aria-labelledby="home-projects">
       <FxSectionHeading id="home-projects" title="Projects" to="/projects" action="All projects" @action="viewProjects" />
-      <FxProjectList :projects="home.projects" tracking-variant="studio" />
+      <FxFeaturedProjects :projects="home.projects" />
     </section>
     <section v-if="home.articles.length" class="f-home-section" aria-labelledby="home-writing">
       <FxSectionHeading id="home-writing" title="Writing" to="/blog" action="All articles" />
@@ -30,7 +35,7 @@ function projectDestination(name: string) { const project = home.value?.projects
     </section>
     <section class="f-home-section" aria-labelledby="home-experience">
       <FxSectionHeading id="home-experience" title="Experience" to="/resume" action="Resume" />
-      <ul class="f-list f-home-experience">
+      <ul class="f-list f-home-experience" data-focus-list>
         <li v-for="role in home.experience.slice(0,4)" :key="role.id">
           <NuxtLink :to="`/resume#role-${role.id}`" class="f-reactive-row" data-cursor="Experience">
             <span class="f-row-icon"><FxIcon name="briefcase" /></span>
@@ -49,27 +54,45 @@ function projectDestination(name: string) { const project = home.value?.projects
   <div v-else><h1 class="f-page-title">Ivan Lara</h1><FxState :state="error ? 'error' : status === 'pending' ? 'loading' : 'empty'" label="portfolio" @retry="refresh()" /></div>
 </template>
 <style scoped>
+.f-home { --home-accent:#2558ad; --home-hover:#edf2fa; --home-focus:var(--home-accent); --f-focus:var(--home-focus); --f-selection:#dbe6fa; }
+:global(.f-main:has(>.f-home)) { padding-top:72px; }
+:global(.dark .f-home) { --home-accent:#9dbbfa; --home-hover:#1c2636; --f-selection:#304466; }
+.f-home ::selection { background:var(--f-selection); color:var(--f-ink); }
+.f-home :deep(.f-section-action),.f-home .f-text-button,.f-home .f-inline-link { color:var(--home-accent); }
+.f-home :deep(.f-section-action:hover),.f-home .f-text-button:hover,.f-home .f-inline-link:hover { text-decoration:underline; text-underline-offset:4px; }
+.f-home .f-button { color:var(--home-accent); border-color:var(--home-accent); box-shadow:none; }
+.f-home .f-button:hover { background:var(--home-hover); }
 .f-person { display:flex; align-items:center; gap:14px; }
-.f-person img { width:44px; height:44px; flex-shrink:0; border-radius:50%; object-fit:cover; object-position:50% 18%; }
-.f-person h1 { font-size:15px; font-weight:500; line-height:1.25; letter-spacing:-.018em; }
+.f-person img { width:48px; height:48px; flex-shrink:0; border-radius:50%; object-fit:cover; object-position:50% 18%; }
+.f-person h1 { font-size:21px; font-weight:500; line-height:1.25; letter-spacing:-.025em; }
 .f-person-meta { display:flex; flex-wrap:wrap; gap:0 8px; margin-top:4px; color:var(--f-muted); font-size:13px; line-height:1.5; }
 .f-person-meta>span+span::before { content:'·'; margin-right:8px; }
-.f-introduction-copy { margin-top:32px; color:var(--f-muted); font-size:15px; line-height:1.625; }
-.f-introduction-copy p+p { margin-top:16px; }
+.f-introduction-copy { margin-top:28px; color:var(--f-muted); font-size:15px; line-height:1.625; }
+.f-introduction-lead { max-width:36ch; color:var(--f-ink); font-size:26px; font-weight:500; line-height:1.4; letter-spacing:-.025em; text-wrap:balance; }
+.f-introduction-copy p+p { margin-top:12px; }
 .f-introduction-copy .f-inline-link { font-weight:500; text-decoration:none; white-space:normal; }
 .f-introduction-copy .f-inline-link:hover { text-decoration:underline; text-underline-offset:3px; }
-.f-introduction-copy svg { display:inline-block; width:14px; height:14px; vertical-align:-2px; }
-.f-home-section { margin-top:112px; }
+.f-introduction-actions { display:flex; flex-wrap:wrap; align-items:center; gap:4px 24px; margin-top:16px; }
+.f-introduction-action { display:inline-flex; align-items:center; gap:7px; min-height:44px; color:var(--home-accent); font-size:13px; font-weight:500; white-space:nowrap; }
+.f-introduction-action svg { flex-shrink:0; width:15px; height:15px; }
+.f-introduction-action:hover span { text-decoration:underline; text-underline-offset:4px; }
+.f-home-section { margin-top:72px; }
+.f-introduction+.f-home-section { margin-top:48px; }
 .f-home-experience .f-row-meta { font-size:12px; }
 .f-home-experience .f-row-description { font-size:13px; }
 .f-home-hello>p { color:var(--f-muted); font-size:14px; line-height:1.75; }
 .f-hello-links { display:flex; flex-wrap:wrap; align-items:center; gap:8px 20px; margin-top:20px; }
 @media(max-width:639px) {
+  :global(.f-main:has(>.f-home)) { padding-top:48px; }
   .f-person { align-items:flex-start; }
+  .f-person h1 { font-size:20px; }
+  .f-introduction-lead { font-size:23px; }
   .f-person-meta { gap:2px 8px; }
   .f-person-meta>span:first-child { flex-basis:100%; }
   .f-person-meta>span:nth-child(2)::before { display:none; }
-  .f-home-section { margin-top:72px; }
+  .f-introduction-actions { column-gap:20px; }
+  .f-home-section { margin-top:56px; }
+  .f-introduction+.f-home-section { margin-top:40px; }
   .f-home-experience .f-row-meta { grid-column:2; margin-top:-7px; }
 }
 </style>

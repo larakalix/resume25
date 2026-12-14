@@ -1,12 +1,3 @@
-import type { Project, Article, Resume } from '../../domain/content/models';
-import type { createContentConfig } from '../../config/create-content-config';
-
-export interface PortfolioSource {
-    projects: Project[];
-    posts: Article[];
-    resume: Resume;
-    config: ReturnType<typeof createContentConfig>;
-}
 export interface LemonadeField {
     key: string;
     label: string;

@@ -1,14 +1,14 @@
 <script setup lang="ts">
-const { config } = useContent()
+const { config, profile } = useContent()
 </script>
 <template>
   <footer class="f-footer f-container">
     <div class="f-footer-links">
       <NuxtLink to="/contact">Contact</NuxtLink>
       <a v-for="link in config.socials" :key="link.name" :href="link.href" target="_blank" rel="noreferrer noopener">{{ link.name }}</a>
-      <span>© {{ new Date().getFullYear() }} Ivan Lara</span>
+      <span>© {{ new Date().getFullYear() }} {{ profile.name }}</span>
     </div>
-    <span class="f-signature" aria-hidden="true">Ivan.</span>
+    <span class="f-signature" aria-hidden="true">{{ profile.name.split(' ')[0] }}.</span>
   </footer>
 </template>
 <style scoped>

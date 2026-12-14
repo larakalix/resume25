@@ -1,7 +1,8 @@
 <script setup lang="ts">
 import type { NuxtError } from '#app'
 defineProps<{ error: NuxtError }>()
-useSeoMeta({ title:'Page unavailable - Ivan Lara',robots:'noindex, nofollow' })
+const { profile } = useContent()
+useSeoMeta({ title:`Page unavailable - ${profile.name}`,robots:'noindex, nofollow' })
 function home() { clearError({ redirect:'/' }) }
 </script>
 <template>

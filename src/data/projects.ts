@@ -1,4 +1,4 @@
-import type { Project } from "~/types/schemas";
+import type { Project } from "../domain/content/models";
 
 export const projects: Project[] = [
         {

@@ -5,8 +5,8 @@
     "fields": {
       "page_key": "home",
       "title": "I'm Ivan Lara",
-      "subtitle": "Software Engineer",
-      "description": "Frontend-leaning UI and Full-Stack Developer with over 10 years of experience building scalable web applications, from early-stage products to enterprise SaaS platforms. Specialized in React, Next.js, Angular, TypeScript, Java, and C#, with a focus on user experience, performance, and maintainable architecture. | I focus on reusable interfaces, clear architecture, and software that is easy to use and maintain.",
+      "subtitle": "I build booking tools, content platforms, and creative experiments.",
+      "description": "I work across interfaces and the systems behind them.",
       "action": {
         "id": "80ece73a-7a0f-53c6-bf29-e901b8a85cc8",
         "type": "portfolio_action",
@@ -33,7 +33,7 @@
       "page_key": "projects",
       "title": "Projects",
       "subtitle": "",
-      "description": "Ivan Lara - Projects",
+      "description": "Products, reusable interfaces and tools. A selection of my work, with the details and a link to each project.",
       "action": null,
       "meta": {
         "id": "c04c0584-46f4-550f-9f37-16abdc827624",
@@ -53,7 +53,7 @@
       "page_key": "blog",
       "title": "Blog",
       "subtitle": "",
-      "description": "Ivan Lara - Blog",
+      "description": "Notes on frontend development, software architecture and building for the web.",
       "action": null,
       "meta": {
         "id": "867e2e86-f7e5-5f54-983d-652076abf0cc",
@@ -73,7 +73,7 @@
       "page_key": "contact",
       "title": "Get in touch",
       "subtitle": "Projects and engineering opportunities",
-      "description": "Frontend-leaning UI and Full-Stack Developer with over 10 years of experience building scalable web applications, from early-stage products to enterprise SaaS platforms. Specialized in React, Next.js, Angular, TypeScript, Java, and C#, with a focus on user experience, performance, and maintainable architecture. | I enjoy turning complex workflows into clear interfaces and building components that teams can reuse. | For project enquiries or engineering opportunities, reach out by email or connect on LinkedIn.",
+      "description": "For a project, an engineering opportunity, or a conversation about the web, start with an email.",
       "action": {
         "id": "dbdefa80-20a2-529f-90bd-d52504a8b18f",
         "type": "portfolio_action",

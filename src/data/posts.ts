@@ -1,6 +1,6 @@
-import type { Post } from "../types/schemas";
+import type { Article } from "../domain/content/models";
 
-export const posts: Post[] = [
+export const posts: Article[] = [
     {
         id: "post-why-nuxt",
         slug: "why-use-nuxt",

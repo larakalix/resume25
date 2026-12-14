@@ -49,7 +49,7 @@ useSeoMeta({
             <div class="cv-person">
                 <p>{{ person.name }} <span aria-hidden="true">·</span> {{ person.headline }}</p>
                 <p>{{ person.location }}<span v-if="person.openToRelocate"> · Open to relocate</span></p>
-                <ul class="cv-address" aria-label="Contact details">
+                <ul class="cv-address" aria-label="Contact details" data-focus-list>
                     <li><a :href="`mailto:${person.email}`">{{ person.email }}</a></li>
                     <li><a :href="person.phoneHref">{{ person.phone }}</a></li>
                     <li v-for="link in person.links" :key="link.url"><a :href="link.url">{{ link.label }} <FxIcon name="arrow" /></a></li>
@@ -70,7 +70,7 @@ useSeoMeta({
                 <FxSectionHeading id="experience-title" title="Experience" />
                 <button v-if="expandable.length" class="f-text-button cv-expand" type="button" :aria-expanded="expanded" @click="setAllDetails">{{ expanded ? 'Collapse all' : 'Expand all' }} <span aria-hidden="true">{{ expanded ? '−' : '+' }}</span></button>
             </div>
-            <div class="cv-timeline">
+            <div class="cv-timeline" data-focus-list>
                 <section v-for="entry in entries" :key="entry.id" class="cv-entry" :aria-labelledby="`role-${entry.id}`">
                     <span class="cv-emblem"><FxIcon name="briefcase" /></span>
                     <div class="cv-entry-body">

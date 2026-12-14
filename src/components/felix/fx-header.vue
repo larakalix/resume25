@@ -1,5 +1,5 @@
 <script setup lang="ts">
-const { config } = useContent()
+const { config, profile } = useContent()
 const route = useRoute()
 const menu = useTemplateRef<HTMLDetailsElement>('menu')
 function closeMenu(restore = false) {
@@ -13,9 +13,9 @@ const active = (path: string) => route.path === path || path === '/blog' && rout
 <template>
   <header class="f-header">
     <div class="f-container f-header-inner">
-      <NuxtLink to="/" class="f-brand" aria-label="Ivan Lara home">
+      <NuxtLink to="/" class="f-brand" :aria-label="`${profile.name} home`">
         <span class="f-brand-mark" aria-hidden="true"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><path d="M7 7v7m0-10v.2M12 4v10h3" /></svg></span>
-        <span>Ivan Lara</span>
+        <span>{{ profile.name }}</span>
       </NuxtLink>
       <nav class="f-desktop-links" aria-label="Main navigation">
         <NuxtLink v-for="item in config.navItems" :key="item.path" :to="item.path" :aria-current="active(item.path) ? 'page' : undefined">{{ item.name }}</NuxtLink>

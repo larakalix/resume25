@@ -1,7 +1,7 @@
 import { useContent } from "./use-content";
-import type { PageConfig } from "~/types/page";
+import type { PageContent } from "~/domain/content/models";
 
-export const usePage = (pageKey: string): PageConfig => {
+export const usePage = (pageKey: string): PageContent => {
     const content = useContent();
     const page = content.getPage(pageKey);
 

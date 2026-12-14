@@ -1,39 +1,39 @@
-# Current-site cleanup — December 9, 2026
+# Current-site cleanup — December 10, 2026
 
-The working tree now contains the current Felix portfolio, its factual content, CMS preparation, media, and development tooling. Existing uncommitted work was preserved. No commit, push, deployment, or Git history rewrite was performed.
+This pass keeps the current portfolio and the installed Lemonade CMS integration. Prior uncommitted work was preserved; no commit, push, deployment, environment edit, or Git history rewrite was performed.
 
 ## Removed
 
-- Approximately 300 MB of obsolete world/redesign captures, source backups, temporary design state, and demonstration assets.
-- The two project-local Three.js/3D skill packages and their lock entries.
-- Unused contact-form schema, wrapper/state types and exports, app configuration, Tailwind configuration, root server TypeScript configuration, and dead CSS selectors.
-- Unused MDI and typography dependencies, icon bundle configuration, the unused Inter license and redundant Lummiq PNG.
-- Historical documentation was replaced with current architecture and asset guidance.
+- The unused Contentful adapter, schema, type definitions, export command, generated export, documentation, and tests specific to that retired integration.
+- Generated article and recent-experience summary files, plus the preparation code that wrote them. Pages already obtain these summaries from the shared query layer.
+- Redundant page, resume, and article type wrappers. Consumers now import the provider-neutral domain contracts directly.
+- Unused configuration type exports and the Lemonade compatibility re-export.
 
-Build outputs and caches remain ignored and regenerate normally. They are not alternate versions of the site.
+The bundled content repository is now named `local-repositories.ts` rather than `mock-repositories.ts`, with matching imports and tests. The remaining profile-generation test is named `bootstrap-profile.test.mjs`. Documentation and package scripts describe the current local/Lemonade workflow.
 
 ## Preserved
 
-All current public pages, current source content, project ordering, cursor/focus treatments, themes, search, filters, resume interactions, downloads, and analytics integration remain. The upright branding and North Carolina homepage line without a clock remain.
+All 23 Vue/CSS files match their pre-cleanup hashes, including the cursor glow, navbar without cursor tooltips, introduction icons, project previews, list focus states, themes, and page layout.
 
-All 116 protected content, asset, CMS, and API source files match their pre-cleanup SHA-256 hashes. This includes project GIF URLs, canonical/responsive WebPs, image generation sources/provenance, CMS contracts and exports. Nuxt UI/Icon and Tailwind remain necessary build infrastructure; visible controls use native HTML and inline SVGs. Git history and local environment configuration remain intact.
+The complete site, home, profile, projects, articles, article-detail/adjacency, and resume query outputs exactly match the pre-cleanup snapshot. All 95 retained protected content/media/CMS/environment files match their pre-cleanup hashes. The article source changed only its type import and annotation; its full published output is unchanged.
+
+Original GIF/demo URLs, source captures, responsive WebPs, portrait, downloads, favicons, social preview, licenses, all seven Lemonade models and their exports, and the private `.env` remain. Nuxt Image/UI/Icon, Tailwind, the SDK, sanitization, and analytics dependencies remain in use. Current build outputs and dependencies stay ignored and can be regenerated.
 
 ## Verification
 
 | Check | Result |
-|---|---|
+| --- | --- |
 | Lint and typecheck | Passed |
-| Unit tests | 25 passed |
-| Production-site tests | 18 passed |
+| Remaining unit tests | 38 passed |
+| Production-site tests | 19 passed |
 | Production build | Passed |
-| Static generation | Passed; 26 routes generated |
-| Frozen offline dependency install | Passed |
-| Protected source/asset hashes | 116 unchanged |
-| Render comparison | 24 matching records; no measured differences |
-| Eager homepage JavaScript graph | 405,874 bytes; 142,958 bytes summed gzip |
+| Static generation | Passed; 27 routes generated |
+| Lemonade offline export | Seven models and 28 entries; round trip passed |
+| Content/API snapshot comparison | Exact match |
+| Retained protected file hashes | 95 unchanged |
+| Vue/CSS hashes | 23 unchanged |
+| Maintained documentation links | Resolve |
 
-The render comparison covers home, projects, blog, resume, contact and one article at 1280×720 and 375×812 in both themes. It compares type, colors, heading position, content dimensions, row counts and document width, with home/projects screenshots. No horizontal overflow was observed at those sizes. This is a layout/style comparison, not a pixel-perfect or performance claim.
+Tests that exercised the removed Contentful integration and unused generated files were removed with those features. Current query, resume, Lemonade, caching, validation, interaction utility, and production-site coverage remains.
 
-Browser interaction checks confirmed search results, Cmd+K, Escape and focus restoration; project filtering and Back history; all seven resume disclosures; email-copy feedback; theme switching; and mobile menu navigation/closure. The local production preview is available at http://127.0.0.1:4176/.
-
-Physical devices, full accessibility tooling, runtime performance profiling, remote CMS connections, and deployment were not part of this cleanup. Local evidence logs and comparison images are kept outside the source tree; the temporary current-site safety copy was removed after verification.
+The content read-check used the local provider. A live Lemonade workspace connection, browser interaction reruns, physical devices, full accessibility tooling, runtime performance profiling, and deployment were not part of this pass. The earlier browser checks are separate evidence; this cleanup preserves the exact UI source. Safety snapshots and working logs are outside the repository.

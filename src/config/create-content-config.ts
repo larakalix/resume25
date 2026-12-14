@@ -1,9 +1,8 @@
-import type { Resume } from "~/types/resume";
-import type { PageConfig, Social } from "~/types/page";
+import type { Resume, PageContent, SocialLink, SiteConfig } from "../domain/content/models";
 
-export function createContentConfig(resume: Pick<Resume, 'profile'>) {
+export function createContentConfig(resume: Pick<Resume, 'profile'>): SiteConfig {
     const pageKeywords = "ivan, portfolio, web developer, software engineer, full stack developer, javascript, typescript, react, nodejs, express, mongodb, mysql, postgresql";
-    const socials: Social[] = [
+    const socials: SocialLink[] = [
         { name: "GitHub", href: "https://github.com/larakalix", icon: "mdi:github" },
         ...resume.profile.links.filter(link => link.label === "LinkedIn").map(link => ({
             name: link.label, href: link.url, icon: "mdi:linkedin",
@@ -36,13 +35,13 @@ export function createContentConfig(resume: Pick<Resume, 'profile'>) {
             { name: "Resume", path: "/resume" },
             { name: "Contact", path: "/contact" },
         ],
-        pages: new Map([
+        pages: new Map<string, PageContent>([
             [
                 "home",
                 {
                     title: "I'm Ivan Lara",
-                    subtitle: "Software Engineer",
-                    description: `${resume.profile.summary} | I focus on reusable interfaces, clear architecture, and software that is easy to use and maintain.`,
+                    subtitle: "I build booking tools, content platforms, and creative experiments.",
+                    description: "I work across interfaces and the systems behind them.",
                     action: {
                         text: "Get in touch",
                         href: "/contact",
@@ -52,40 +51,40 @@ export function createContentConfig(resume: Pick<Resume, 'profile'>) {
                         description: resume.profile.summary,
                         keywords: pageKeywords,
                     },
-                } as PageConfig,
+                },
             ],
             [
                 "projects",
                 {
                     title: "Projects",
                     subtitle: "",
-                    description: "Ivan Lara - Projects",
+                    description: "Products, reusable interfaces and tools. A selection of my work, with the details and a link to each project.",
                     meta: {
                         title: "Ivan Lara - Projects",
                         description: "Explore Ivan Lara’s web projects, built with TypeScript, Vue, Nuxt, React, and Next.js.",
                         keywords: pageKeywords,
                     },
-                } as PageConfig,
+                },
             ],
             [
                 "blog",
                 {
                     title: "Blog",
                     subtitle: "",
-                    description: "Ivan Lara - Blog",
+                    description: "Notes on frontend development, software architecture and building for the web.",
                     meta: {
                         title: "Ivan Lara - Blog",
                         description: "Articles by Ivan Lara on Nuxt, frontend development, and software architecture.",
                         keywords: pageKeywords,
                     },
-                } as PageConfig,
+                },
             ],
             [
                 "contact",
                 {
                     title: "Get in touch",
                     subtitle: "Projects and engineering opportunities",
-                    description: `${resume.profile.summary} | I enjoy turning complex workflows into clear interfaces and building components that teams can reuse. | For project enquiries or engineering opportunities, reach out by email or connect on LinkedIn.`,
+                    description: "For a project, an engineering opportunity, or a conversation about the web, start with an email.",
                     action: {
                         text: "Get in touch",
                         href: "/contact",
@@ -95,7 +94,7 @@ export function createContentConfig(resume: Pick<Resume, 'profile'>) {
                         description: "Contact Ivan Lara about web development projects and software engineering opportunities.",
                         keywords: pageKeywords,
                     },
-                } as PageConfig,
+                },
             ],
         ]),
         blog: [],

@@ -19,6 +19,6 @@ This measures the homepage's eager JavaScript graph. It excludes dynamic imports
 
 ## Verification status
 
-The cleaned source passed lint, typecheck, 25 unit tests, 18 production-site tests, production build, and static generation on December 9, 2026. The [cleanup report](cleanup.md) records preservation and browser checks; working logs are outside the source tree. The current eager homepage graph is 405,874 bytes (142,958 bytes summed gzip). These artifact sizes are not runtime performance measurements.
+The homepage and page-motion refinements passed lint, typecheck, 38 unit tests, 19 production-site tests, and production build with prerendering on December 14, 2026. Static generation was last checked in the December 10 cleanup. Checks used the local content provider; no live Lemonade workspace connection is established by those checks. The [homepage brief](../.impeccable/surfaces/src-pages-index-vue.md) and [cleanup report](cleanup.md) record their separate preservation and verification scopes; working logs are outside the source tree. The current eager homepage graph is 405,718 bytes (142,674 bytes summed gzip). These artifact sizes are not runtime performance measurements.
 
 Keep static/unit checks, production-site checks, responsive browser interaction, physical devices, operating-system preferences, accessibility tools, performance traces, remote CMS integration, and deployment as separate evidence. Passing one category does not establish the others. No runtime performance result or production claim is recorded here.
